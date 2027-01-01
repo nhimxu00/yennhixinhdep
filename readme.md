@@ -14,7 +14,7 @@
   - **Lựa chọn nhẹ 2026 → 2027:** Chọn điều muốn cất lại năm cũ và điều muốn mang sang năm mới (lưu `localStorage` và cá nhân hóa dòng tái bút trong lá thư).
   - **Thả đèn trời 00:00:** 4 đèn trời lời chúc chuyển dần bầu trời đêm sang bình minh, kèm ô tự gõ điều ước riêng của em (lưu cục bộ trên thiết bị).
   - **Bốn mùa 2027:** 4 chiếc phong bì **Xuân · Hạ · Thu · Đông** có nút mở từng mùa hoặc mở cả 4 mùa.
-  - **Thước phim Giao Thừa 00:00 (42 giây · 5 cảnh):** Kết hợp thả đèn trời (kèm điều ước riêng của em), đếm ngược `3 · 2 · 1 · 00:00`, màn pháo hoa 4 kiểu (*Hoa cúc*, *Liễu vàng*, *Trái tim*, *Đóa hoa đôi*) phản chiếu mặt hồ và bình minh đầu năm; có thanh tua, chuyển cảnh, tạm dừng và chạm trời để tự bắn pháo / thả đèn.
+  - **Thước phim Giao Thừa 00:00 (60 giây · 5 cảnh):** Biển đèn trời lụa vàng hồng nhiều tầng (kèm điều ước riêng của em), đếm ngược `3 · 2 · 1 · 00:00`, màn **pháo hoa chùm** 7 kiểu (*Pháo chùm*, *Vương miện kim tuyến*, *Cây cọ*, *Trái tim đôi*, *Liễu vàng*, *Đóa hoa đôi*, *Hoa cúc*) vệt sáng dài phản chiếu mặt hồ và bình minh đầu năm; tự chạy khi cuộn tới, có thanh tua, chuyển cảnh và chạm trời để tự bắn pháo / thả đèn.
   - **Nhạc Xuân Việt (Web Audio API · Đàn Tranh & Hộp nhạc Tết):** Giai điệu ngũ cung xuân Việt Nam làm nhạc nền mặc định, có nút chuyển mượt sang *A Thousand Years (Piano & Cello)* ngay trên thanh điều khiển và đầu lá thư.
   - **Lá thư đầu năm niêm phong sáp `27` kèm Polaroid & Album Sắc Màu Năm Mới (Lightbox phóng to ảnh):** Trình bày kiểu thư viết tay (`Mali` + `Dancing Script`).
 

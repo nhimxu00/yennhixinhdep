@@ -527,58 +527,68 @@
     blessingIdx += 1;
   };
 
-  const FILM_DURATION = 42;
+  const FILM_DURATION = 60;
+  const MAX_SPARKS = 860;
   const sceneMeta = [
-    { id: 1, start: 0, end: 8, badge: '✦ CẢNH 01 / 05 · ĐÊM CUỐI NĂM' },
-    { id: 2, start: 8, end: 18, badge: '🏮 CẢNH 02 / 05 · THẢ ĐÈN TRỜI' },
-    { id: 3, start: 18, end: 22, badge: '⏳ CẢNH 03 / 05 · ĐẾM NGƯỢC 00:00' },
-    { id: 4, start: 22, end: 34, badge: '🎆 CẢNH 04 / 05 · PHÁO HOA GIAO THỪA' },
-    { id: 5, start: 34, end: 42, badge: '🌅 CẢNH 05 / 05 · BÌNH MINH ĐINH MÙI' }
+    { id: 1, start: 0, end: 9, badge: '✦ CẢNH 01 / 05 · ĐÊM CUỐI NĂM' },
+    { id: 2, start: 9, end: 25, badge: '🏮 CẢNH 02 / 05 · BIỂN ĐÈN TRỜI' },
+    { id: 3, start: 25, end: 30, badge: '⏳ CẢNH 03 / 05 · ĐẾM NGƯỢC 00:00' },
+    { id: 4, start: 30, end: 50, badge: '🎆 CẢNH 04 / 05 · PHÁO HOA CHÙM' },
+    { id: 5, start: 50, end: 60, badge: '🌅 CẢNH 05 / 05 · BÌNH MINH ĐINH MÙI' }
   ];
   const subtitles = [
-    [0, 4, 'Đêm cuối năm 2026 dịu êm — ngồi lại một chút bên hiên trà ấm cùng bé dê bông nhỏ nhé.'],
-    [4, 8, 'Cảm ơn em vì đã đi qua cả những ngày mưa giông lẫn những ngày hồi phục thật can đảm.'],
-    [8, 13, 'Bây giờ, cùng thả lên trời những chiếc đèn ước nguyện đầu tiên của năm Đinh Mùi…'],
-    [13, 18, 'Mong giấc ngủ sâu hơn, lòng nhẹ nhõm hơn, và những buổi sáng thật bình yên.'],
-    [18, 21, 'Cùng đếm ngược sang khoảnh khắc giao thừa 2027 nhé…'],
-    [21, 22, '00:00 — Chúc Mừng Năm Mới Đinh Mùi 2027, Yến Nhi! ✨'],
-    [22, 28, 'Màn pháo hoa trên mặt hồ đêm thắp sáng riêng cho nụ cười dịu dàng của em.'],
-    [28, 34, 'Không cần vội nở đâu — năm mới cứ thong thả theo nhịp riêng của em thôi nhé.'],
-    [34, 42, 'Bình minh đầu tiên của 2027 đã lên rồi. Chào năm mới thật an lành, Yến Nhi ✦']
+    [0, 4.5, 'Đêm cuối năm 2026 dịu êm — ngồi lại bên hiên trà ấm cùng bé dê bông nhỏ nhé.'],
+    [4.5, 9, 'Cảm ơn em vì đã đi qua cả những ngày mưa lẫn những ngày hồi phục thật can đảm.'],
+    [9, 14, 'Cả một biển đèn trời ước nguyện đang khẽ bay lên giữa đêm sao Đinh Mùi…'],
+    [14, 20, 'Mỗi chiếc đèn mang một lời chúc lành: ngủ thật ngon, khỏe khoắn và luôn nhẹ lòng.'],
+    [20, 25, 'Ánh đèn lồng vàng hồng trải dài qua mặt hồ — giữ trọn bình yên cho năm mới.'],
+    [25, 29, 'Cùng đếm ngược sang khoảnh khắc giao thừa 2027 nhé…'],
+    [29, 30, '00:00 — Chúc Mừng Năm Mới Đinh Mùi 2027, Yến Nhi! ✨'],
+    [30, 36, 'Những chùm pháo hoa vàng hồng đồng loạt bung nở, soi sáng mặt hồ đêm đầu năm.'],
+    [36, 43, 'Pháo liễu vàng, vương miện kim tuyến và trái tim đôi gửi riêng nụ cười dịu dàng của em.'],
+    [43, 50, 'Không cần vội nở đâu — năm mới cứ thong thả theo nhịp riêng của em thôi nhé.'],
+    [50, 60, 'Bình minh đầu tiên của 2027 đã lên rồi. Chào năm mới thật an lành, Yến Nhi ✦']
   ];
 
-  // Timed choreographed film events [timestampSec, action]
+  // Rich 60-second choreography: ~45+ depth-layered lanterns + 14 multi-cluster fireworks cues
   const filmCues = [
-    [8.2, 'lantern-wave-1'],
-    [9.6, 'lantern-custom'],
-    [10.8, 'lantern-wave-2'],
-    [12.4, 'lantern-wave-3'],
-    [14.0, 'lantern-wave-2'],
-    [15.6, 'lantern-wave-1'],
-    [17.0, 'lantern-wave-3'],
-    [18.0, 'count-3'],
-    [19.0, 'count-2'],
-    [20.0, 'count-1'],
-    [21.0, 'count-0'],
-    [22.1, 'fw-pair-willow'],
-    [23.8, 'fw-center-double'],
-    [25.4, 'fw-left-right-chrys'],
-    [27.0, 'fw-willow-cascade'],
-    [28.6, 'fw-heart-center'],
-    [30.2, 'fw-twin-peony'],
-    [31.6, 'fw-finale-salvo'],
-    [34.2, 'dawn-petals']
+    [9.2, 'lantern-wave-lush'],
+    [11.0, 'lantern-custom-hero'],
+    [12.8, 'lantern-wave-mid'],
+    [14.8, 'lantern-wave-lush'],
+    [16.8, 'lantern-wave-far'],
+    [18.8, 'lantern-wave-mid'],
+    [20.8, 'lantern-wave-lush'],
+    [22.8, 'lantern-wave-final'],
+    [25.0, 'count-3'],
+    [26.2, 'count-2'],
+    [27.4, 'count-1'],
+    [28.6, 'count-0'],
+    [30.1, 'fw-open-willows'],
+    [31.8, 'fw-cluster-center'],
+    [33.5, 'fw-fan-sweep'],
+    [35.4, 'fw-twin-brocade'],
+    [37.2, 'fw-palm-pair'],
+    [38.8, 'fw-cluster-sides'],
+    [40.4, 'fw-double-heart'],
+    [42.2, 'fw-triple-peony'],
+    [44.0, 'fw-willow-rain'],
+    [45.5, 'fw-grand-finale-1'],
+    [46.8, 'fw-grand-finale-2'],
+    [48.2, 'fw-grand-finale-3'],
+    [50.2, 'dawn-petals'],
+    [53.5, 'dawn-petals']
   ];
 
   const filmWishTags = [
-    'Bình an 2027', 'Ngủ thật ngon', 'Khỏe mạnh nhé', 'Nhẹ lòng thôi', 'Tự do nở hoa', 'Đinh Mùi ấm áp'
+    'Bình an 2027', 'Ngủ thật ngon', 'Khỏe mạnh nhé', 'Nhẹ lòng thôi', 'Tự do nở hoa', 'Đinh Mùi ấm áp', 'Nắng dịu mỗi sớm'
   ];
 
   const formatClock = (sec) => {
     const clamped = Math.max(0, Math.min(FILM_DURATION, Math.floor(sec)));
     const mm = String(Math.floor(clamped / 60)).padStart(2, '0');
     const ss = String(clamped % 60).padStart(2, '0');
-    return `${mm}:${ss} / 00:42`;
+    return `${mm}:${ss} / 01:00`;
   };
 
   const Cinema = (() => {
@@ -604,6 +614,7 @@
 
     const rockets = [];
     const sparks = [];
+    const flashes = [];
     const lanterns = [];
     const ambientMotes = [];
     let filmWishIdx = 0;
@@ -624,24 +635,27 @@
 
     const pickStyle = () => {
       if (selectedStyle !== 'mix') return selectedStyle;
-      const pool = ['chrysanthemum', 'willow', 'heart', 'double-ring'];
+      const pool = ['cluster', 'brocade-crown', 'willow', 'heart', 'double-ring', 'palm', 'chrysanthemum'];
       return pool[Math.floor(Math.random() * pool.length)];
     };
 
-    const spawnLantern = (xRatio = null, label = '', sizeScale = null, custom = false) => {
+    const spawnLantern = (xRatio = null, label = '', sizeScale = null, custom = false, depth = null) => {
       totalLanterns += 1;
       if (cinemaLanternCountEl) cinemaLanternCountEl.textContent = String(totalLanterns);
-      const scale = sizeScale ?? (0.65 + Math.random() * 0.65);
+      const tier = depth || (custom ? 'near' : ['far', 'mid', 'mid', 'near'][Math.floor(Math.random() * 4)]);
+      const scale = sizeScale ?? (tier === 'far' ? 0.42 + Math.random() * 0.2 : tier === 'mid' ? 0.72 + Math.random() * 0.24 : 1.0 + Math.random() * 0.28);
       lanterns.push({
-        x: w * (xRatio ?? (0.1 + Math.random() * 0.8)),
-        y: h * (0.78 + Math.random() * 0.14),
-        vy: (24 + Math.random() * 20) * (0.75 + scale * 0.35),
+        x: w * (xRatio ?? (0.06 + Math.random() * 0.88)),
+        y: h * (0.78 + Math.random() * 0.16),
+        vy: (tier === 'far' ? 14 : tier === 'mid' ? 24 : 34) + Math.random() * 14,
         swayPhase: Math.random() * Math.PI * 2,
-        swayAmp: 8 + Math.random() * 14,
+        swayAmp: (tier === 'far' ? 6 : 12) + Math.random() * 10,
         scale,
+        depth: tier,
         custom,
         label: label ? label.slice(0, 26) : '',
-        flickerPhase: Math.random() * Math.PI * 2
+        flickerPhase: Math.random() * Math.PI * 2,
+        tone: custom ? 'rose' : (Math.random() > 0.32 ? 'gold' : 'peach')
       });
     };
 
@@ -679,49 +693,91 @@
       }
     };
 
+    const addSpark = (x, y, vx, vy, color, size, maxLife, drag, gravity, twinkle = false) => {
+      if (sparks.length >= MAX_SPARKS) return;
+      sparks.push({ x, y, vx, vy, color, size, life: 0, maxLife, drag, gravity, twinkle, trail: [[x, y]] });
+    };
+
+    const spawnMiniCluster = (cx, cy, color) => {
+      for (let i = 0; i < 24; i++) {
+        const a = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.18;
+        const s = 0.9 + Math.random() * 2.2;
+        addSpark(cx, cy, Math.cos(a) * s, Math.sin(a) * s, i % 3 === 0 ? '#fff6dc' : color, 1.8 + Math.random() * 0.7, 48 + Math.floor(Math.random() * 18), 0.96, 0.044, true);
+      }
+      flashes.push({ x: cx, y: cy, radius: 52, color, life: 0, maxLife: 12 });
+    };
+
     const explode = (x, y, style) => {
       totalBursts += 1;
       if (fwCountEl) fwCountEl.textContent = String(totalBursts);
 
       const palette = fwPalettes[Math.floor(Math.random() * fwPalettes.length)];
-      const addSpark = (vx, vy, color, size, maxLife, drag, gravity, twinkle = false) => {
-        sparks.push({ x, y, prevX: x, prevY: y, vx, vy, color, size, life: 0, maxLife, drag, gravity, twinkle });
-      };
+      flashes.push({ x, y, radius: style === 'cluster' ? 115 : 82, color: palette[0], life: 0, maxLife: 14 });
 
-      if (style === 'heart') {
-        const count = 58;
-        const scale = Math.min(w, h) * 0.0064;
+      if (style === 'cluster') {
+        // Grand multi-cluster bouquet: core bloom + 5 delayed perimeter sub-clusters!
+        for (let i = 0; i < 48; i++) {
+          const a = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.1;
+          const s = 1.4 + Math.random() * 3.1;
+          addSpark(x, y, Math.cos(a) * s, Math.sin(a) * s, palette[i % palette.length], 2.2, 62 + Math.floor(Math.random() * 20), 0.964, 0.045, i % 3 === 0);
+        }
+        const subColors = ['#ff8fb4', '#ffd878', '#cdb8ff', '#ffb48c', '#ffe8f0'];
+        for (let c = 0; c < 5; c++) {
+          const ang = (Math.PI * 2 * c) / 5 + (Math.random() - 0.5) * 0.25;
+          const dist = Math.min(w, h) * (0.11 + Math.random() * 0.05);
+          const cx = Math.max(38, Math.min(w - 38, x + Math.cos(ang) * dist));
+          const cy = Math.max(38, Math.min(waterLineY() - 40, y + Math.sin(ang) * dist * 0.85));
+          const col = subColors[c % subColors.length];
+          window.setTimeout(() => spawnMiniCluster(cx, cy, col), 290 + c * 68);
+        }
+      } else if (style === 'brocade-crown') {
+        for (let i = 0; i < 74; i++) {
+          const a = (Math.PI * 2 * i) / 74 + (Math.random() - 0.5) * 0.08;
+          const s = 1.5 + Math.random() * 3.4;
+          addSpark(x, y, Math.cos(a) * s, Math.sin(a) * s - 0.3, i % 3 === 0 ? '#fff5cf' : '#f6c867', 2.0, 96 + Math.floor(Math.random() * 28), 0.958, 0.064, true);
+        }
+      } else if (style === 'palm') {
+        const fronds = 10;
+        for (let f = 0; f < fronds; f++) {
+          const baseA = (Math.PI * 2 * f) / fronds - Math.PI / 2;
+          for (let k = 0; k < 5; k++) {
+            const s = 2.0 + k * 0.45;
+            addSpark(x, y, Math.cos(baseA) * s, Math.sin(baseA) * s - 0.5, k < 2 ? '#fff4d4' : '#ffaa8a', 2.6 - k * 0.2, 76 + k * 6, 0.96, 0.072, k === 4);
+          }
+        }
+      } else if (style === 'heart') {
+        const count = 56;
+        const scaleOuter = Math.min(w, h) * 0.0066;
+        const scaleInner = Math.min(w, h) * 0.0036;
         for (let i = 0; i < count; i++) {
           const t = (Math.PI * 2 * i) / count;
           const hx = 16 * Math.pow(Math.sin(t), 3);
           const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-          addSpark(hx * scale * 0.24, hy * scale * 0.24, i % 2 === 0 ? '#ff7ea5' : '#ffd8e6', 2.4, 86, 0.968, 0.026, true);
-        }
-        for (let i = 0; i < 16; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const s = 0.6 + Math.random() * 1.4;
-          addSpark(Math.cos(a) * s, Math.sin(a) * s, '#ffe8a8', 1.8, 52, 0.95, 0.03, true);
+          addSpark(x, y, hx * scaleOuter * 0.24, hy * scaleOuter * 0.24, i % 2 === 0 ? '#ff7ea5' : '#ffd8e6', 2.4, 88, 0.968, 0.025, true);
+          if (i % 2 === 0) {
+            addSpark(x, y, hx * scaleInner * 0.24, hy * scaleInner * 0.24, '#ffe59f', 1.9, 72, 0.968, 0.024, true);
+          }
         }
       } else if (style === 'willow') {
         for (let i = 0; i < 64; i++) {
           const a = (Math.PI * 2 * i) / 64 + (Math.random() - 0.5) * 0.1;
           const s = 1.6 + Math.random() * 3.1;
-          addSpark(Math.cos(a) * s, Math.sin(a) * s - 0.4, i % 3 === 0 ? '#fff0c2' : '#f6c867', 1.9, 110 + Math.floor(Math.random() * 32), 0.956, 0.072, true);
+          addSpark(x, y, Math.cos(a) * s, Math.sin(a) * s - 0.4, i % 3 === 0 ? '#fff0c2' : '#f6c867', 2.0, 112 + Math.floor(Math.random() * 30), 0.956, 0.072, true);
         }
       } else if (style === 'double-ring') {
         for (let i = 0; i < 54; i++) {
           const a = (Math.PI * 2 * i) / 54;
-          addSpark(Math.cos(a) * (3.2 + Math.random() * 0.4), Math.sin(a) * (3.2 + Math.random() * 0.4), palette[0], 2.2, 76, 0.962, 0.04, false);
+          addSpark(x, y, Math.cos(a) * (3.2 + Math.random() * 0.4), Math.sin(a) * (3.2 + Math.random() * 0.4), palette[0], 2.2, 76, 0.962, 0.04, false);
         }
-        for (let i = 0; i < 26; i++) {
-          const a = (Math.PI * 2 * i) / 26 + 0.08;
-          addSpark(Math.cos(a) * 1.6, Math.sin(a) * 1.6, '#ffe28e', 2.0, 62, 0.96, 0.036, true);
+        for (let i = 0; i < 28; i++) {
+          const a = (Math.PI * 2 * i) / 28 + 0.08;
+          addSpark(x, y, Math.cos(a) * 1.65, Math.sin(a) * 1.65, '#ffe28e', 2.0, 64, 0.96, 0.036, true);
         }
       } else {
-        for (let i = 0; i < 68; i++) {
-          const a = (Math.PI * 2 * i) / 68 + (Math.random() - 0.5) * 0.12;
+        for (let i = 0; i < 72; i++) {
+          const a = (Math.PI * 2 * i) / 72 + (Math.random() - 0.5) * 0.12;
           const s = 1.2 + Math.random() * 3.8;
-          addSpark(Math.cos(a) * s, Math.sin(a) * s, palette[i % palette.length], 2.1 + Math.random(), 70 + Math.floor(Math.random() * 24), 0.964, 0.048, i % 4 === 0);
+          addSpark(x, y, Math.cos(a) * s, Math.sin(a) * s, palette[i % palette.length], 2.1 + Math.random(), 70 + Math.floor(Math.random() * 24), 0.964, 0.048, i % 4 === 0);
         }
       }
     };
@@ -750,49 +806,63 @@
       playFireworkSparkle();
       rotateBlessing();
       [
-        [0.2, 0.34, 'willow'],
-        [0.8, 0.34, 'willow'],
-        [0.36, 0.27, 'double-ring'],
-        [0.64, 0.27, 'double-ring'],
-        [0.5, 0.26, 'heart'],
-        [0.5, 0.2, 'chrysanthemum']
+        [0.16, 0.34, 'willow'],
+        [0.84, 0.34, 'willow'],
+        [0.34, 0.28, 'cluster'],
+        [0.66, 0.28, 'cluster'],
+        [0.5, 0.24, 'heart'],
+        [0.24, 0.24, 'brocade-crown'],
+        [0.76, 0.24, 'brocade-crown'],
+        [0.5, 0.2, 'double-ring']
       ].forEach(([rx, ry, st], idx) => {
-        window.setTimeout(() => launchRocket(w * rx, h * ry, selectedStyle === 'mix' ? st : selectedStyle), idx * 220);
+        window.setTimeout(() => launchRocket(w * rx, h * ry, selectedStyle === 'mix' ? st : selectedStyle), idx * 200);
       });
     };
 
     const triggerCue = (action) => {
       switch (action) {
-        case 'lantern-wave-1':
-          spawnLantern(0.18, filmWishTags[0], 0.85, false);
-          spawnLantern(0.78, '', 0.72, false);
-          spawnLantern(0.42, '', 0.65, false);
+        case 'lantern-wave-lush':
+          spawnLantern(0.12, '', null, false, 'far');
+          spawnLantern(0.28, filmWishTags[filmWishIdx++ % filmWishTags.length], 0.9, false, 'mid');
+          spawnLantern(0.48, '', null, false, 'far');
+          spawnLantern(0.68, '', null, false, 'mid');
+          spawnLantern(0.86, '', null, false, 'far');
           playLanternChime(0);
           break;
-        case 'lantern-custom': {
+        case 'lantern-custom-hero': {
           const wish = customWishes[0] || 'Bình an nhé Yến Nhi';
-          spawnLantern(0.5, wish, 1.18, true);
-          spawnLantern(0.28, filmWishTags[1], 0.88, false);
+          spawnLantern(0.5, wish, 1.24, true, 'near');
+          spawnLantern(0.22, customWishes[1] || filmWishTags[1], 0.96, Boolean(customWishes[1]), 'mid');
+          spawnLantern(0.78, customWishes[2] || filmWishTags[2], 0.92, Boolean(customWishes[2]), 'mid');
+          spawnLantern(0.38, '', null, false, 'far');
+          spawnLantern(0.62, '', null, false, 'far');
           playLanternChime(1);
           break;
         }
-        case 'lantern-wave-2':
-          spawnLantern(0.25, '', 0.75, false);
-          spawnLantern(0.62, filmWishTags[2], 0.92, false);
-          spawnLantern(0.84, '', 0.68, false);
+        case 'lantern-wave-mid':
+          spawnLantern(0.18, filmWishTags[filmWishIdx++ % filmWishTags.length], 0.95, false, 'near');
+          spawnLantern(0.44, '', null, false, 'mid');
+          spawnLantern(0.74, filmWishTags[filmWishIdx++ % filmWishTags.length], 0.85, false, 'mid');
+          spawnLantern(0.9, '', null, false, 'far');
           break;
-        case 'lantern-wave-3':
-          spawnLantern(0.35, filmWishTags[3], 0.85, false);
-          spawnLantern(0.68, filmWishTags[4], 0.9, false);
-          spawnLantern(0.14, '', 0.66, false);
+        case 'lantern-wave-far':
+          for (let i = 0; i < 6; i++) spawnLantern(0.1 + i * 0.16 + Math.random() * 0.05, '', null, false, i % 2 === 0 ? 'far' : 'mid');
           playLanternChime(2);
+          break;
+        case 'lantern-wave-final':
+          spawnLantern(0.26, filmWishTags[4], 1.1, false, 'near');
+          spawnLantern(0.56, filmWishTags[5], 1.05, false, 'near');
+          spawnLantern(0.78, filmWishTags[6], 0.88, false, 'mid');
+          spawnLantern(0.12, '', null, false, 'far');
+          spawnLantern(0.88, '', null, false, 'far');
+          playLanternChime(3);
           break;
         case 'count-3':
           showCountdown('3', 'Đếm ngược sang năm Đinh Mùi 2027', false);
           playCountdownBell(false);
           break;
         case 'count-2':
-          showCountdown('2', 'Sẵn sàng đón bình minh mới nhé…', false);
+          showCountdown('2', 'Sẵn sàng đón pháo hoa chùm nhé…', false);
           playCountdownBell(false);
           break;
         case 'count-1':
@@ -804,35 +874,60 @@
           playCountdownBell(true);
           launchRocket(w * 0.5, h * 0.28, 'heart');
           break;
-        case 'fw-pair-willow':
+        case 'fw-open-willows':
           hideCountdown();
-          launchRocket(w * 0.24, h * 0.32, 'willow');
-          launchRocket(w * 0.76, h * 0.32, 'willow');
+          launchRocket(w * 0.22, h * 0.3, 'willow');
+          launchRocket(w * 0.78, h * 0.3, 'willow');
           break;
-        case 'fw-center-double':
-          launchRocket(w * 0.5, h * 0.25, 'double-ring');
+        case 'fw-cluster-center':
+          launchRocket(w * 0.5, h * 0.26, 'cluster');
           break;
-        case 'fw-left-right-chrys':
-          launchRocket(w * 0.2, h * 0.28, 'chrysanthemum');
-          launchRocket(w * 0.8, h * 0.26, 'chrysanthemum');
+        case 'fw-fan-sweep':
+          [0.14, 0.32, 0.5, 0.68, 0.86].forEach((rx, idx) => {
+            window.setTimeout(() => launchRocket(w * rx, h * (0.34 - Math.abs(rx - 0.5) * 0.14), 'chrysanthemum'), idx * 140);
+          });
           break;
-        case 'fw-willow-cascade':
-          launchRocket(w * 0.35, h * 0.24, 'willow');
-          launchRocket(w * 0.65, h * 0.26, 'willow');
+        case 'fw-twin-brocade':
+          launchRocket(w * 0.28, h * 0.26, 'brocade-crown');
+          launchRocket(w * 0.72, h * 0.26, 'brocade-crown');
           break;
-        case 'fw-heart-center':
-          launchRocket(w * 0.5, h * 0.26, 'heart');
+        case 'fw-palm-pair':
+          launchRocket(w * 0.22, h * 0.32, 'palm');
+          launchRocket(w * 0.78, h * 0.32, 'palm');
+          break;
+        case 'fw-cluster-sides':
+          launchRocket(w * 0.3, h * 0.27, 'cluster');
+          window.setTimeout(() => launchRocket(w * 0.7, h * 0.27, 'cluster'), 240);
+          break;
+        case 'fw-double-heart':
+          launchRocket(w * 0.38, h * 0.27, 'heart');
+          window.setTimeout(() => launchRocket(w * 0.62, h * 0.27, 'heart'), 220);
           rotateBlessing();
           break;
-        case 'fw-twin-peony':
-          launchRocket(w * 0.26, h * 0.3, 'double-ring');
-          launchRocket(w * 0.74, h * 0.3, 'double-ring');
+        case 'fw-triple-peony':
+          launchRocket(w * 0.2, h * 0.28, 'double-ring');
+          launchRocket(w * 0.5, h * 0.22, 'cluster');
+          launchRocket(w * 0.8, h * 0.28, 'double-ring');
           break;
-        case 'fw-finale-salvo':
+        case 'fw-willow-rain':
+          [0.2, 0.4, 0.6, 0.8].forEach((rx, idx) => {
+            window.setTimeout(() => launchRocket(w * rx, h * 0.25, 'willow'), idx * 180);
+          });
+          break;
+        case 'fw-grand-finale-1':
+          launchRocket(w * 0.26, h * 0.28, 'cluster');
+          launchRocket(w * 0.74, h * 0.28, 'cluster');
+          break;
+        case 'fw-grand-finale-2':
+          launchRocket(w * 0.16, h * 0.32, 'brocade-crown');
+          launchRocket(w * 0.5, h * 0.24, 'heart');
+          launchRocket(w * 0.84, h * 0.32, 'brocade-crown');
+          break;
+        case 'fw-grand-finale-3':
           launchFinale();
           break;
         case 'dawn-petals':
-          spawnPetals(28);
+          spawnPetals(30);
           playLanternChime(3);
           break;
       }
@@ -866,11 +961,11 @@
         if (subtitleEl.textContent !== line[2]) subtitleEl.textContent = line[2];
       }
       if (scene.id !== 3) hideCountdown();
-      if (endCardEl) endCardEl.hidden = t < 40.5;
+      if (endCardEl) endCardEl.hidden = t < 57.5;
       if (scene.id !== lastScene) {
         lastScene = scene.id;
-        if (scene.id === 1 && !reducedMotion.matches) spawnStardust(12);
-        if (scene.id === 5 && !reducedMotion.matches) spawnPetals(18);
+        if (scene.id === 1 && !reducedMotion.matches) spawnStardust(16);
+        if (scene.id === 5 && !reducedMotion.matches) spawnPetals(26);
       }
     };
 
@@ -882,20 +977,21 @@
       firedCues = new Set(filmCues.filter(([ct]) => ct < target - 0.1).map(([ct]) => ct));
       syncTimelineUI(currentTime);
 
-      // Immediately populate fitting visual life for scrubbed scenes
-      if (target >= 8 && target < 18) {
-        spawnLantern(0.28, customWishes[0] || filmWishTags[0], 0.96, Boolean(customWishes[0]));
-        spawnLantern(0.72, filmWishTags[2], 0.8, false);
-        spawnLantern(0.5, '', 0.72, false);
-      } else if (target >= 18 && target < 22) {
-        const rem = Math.max(0, Math.ceil(21 - target));
+      if (target >= 9 && target < 25) {
+        spawnLantern(0.24, customWishes[0] || filmWishTags[0], 1.12, Boolean(customWishes[0]), 'near');
+        spawnLantern(0.68, filmWishTags[2], 0.9, false, 'mid');
+        spawnLantern(0.45, '', null, false, 'far');
+        spawnLantern(0.84, '', null, false, 'far');
+        spawnLantern(0.14, '', null, false, 'mid');
+      } else if (target >= 25 && target < 30) {
+        const rem = Math.max(0, Math.ceil(28.6 - target));
         if (rem >= 1 && rem <= 3) showCountdown(String(rem), 'Đếm ngược sang năm Đinh Mùi 2027', false);
         else showCountdown('00:00 · 2027', 'Chúc Mừng Năm Mới Yến Nhi! ✨', true);
-      } else if (target >= 22 && target < 34) {
-        launchRocket(w * 0.32, h * 0.3, 'willow');
-        launchRocket(w * 0.68, h * 0.28, 'heart');
-      } else if (target >= 34) {
-        spawnPetals(22);
+      } else if (target >= 30 && target < 50) {
+        launchRocket(w * 0.3, h * 0.28, 'cluster');
+        launchRocket(w * 0.7, h * 0.28, 'brocade-crown');
+      } else if (target >= 50) {
+        spawnPetals(26);
       }
 
       if (autoPlay) setPlaying(true);
@@ -927,61 +1023,107 @@
       }
     };
 
-    // Main continuous render loop
+    // Ornate multi-layered silk lantern with ribs, gold rims, swaying tassel & lake reflection
     const drawLantern = (l, nowSec) => {
-      const swayX = Math.sin(nowSec * 1.15 + l.swayPhase) * l.swayAmp;
+      const sway = Math.sin(nowSec * 1.15 + l.swayPhase);
+      const swayX = sway * l.swayAmp;
       const lx = l.x + swayX;
       const ly = l.y;
-      const flicker = 0.88 + Math.sin(nowSec * 6.5 + l.flickerPhase) * 0.12;
-      const bw = 20 * l.scale;
-      const bh = 26 * l.scale;
+      const flicker = 0.86 + Math.sin(nowSec * 7.2 + l.flickerPhase) * 0.14;
+      const bw = 22 * l.scale;
+      const bh = 29 * l.scale;
 
-      // Soft outer halo
-      const halo = ctx.createRadialGradient(lx, ly, 2, lx, ly, bh * 1.85);
-      halo.addColorStop(0, l.custom ? `rgba(255, 224, 238, ${0.55 * flicker})` : `rgba(255, 210, 128, ${0.46 * flicker})`);
-      halo.addColorStop(1, 'rgba(255, 160, 100, 0)');
+      // Soft multi-stop radial bloom halo
+      const haloR = bh * (l.custom ? 2.25 : 1.95);
+      const halo = ctx.createRadialGradient(lx, ly, 2, lx, ly, haloR);
+      if (l.tone === 'rose') {
+        halo.addColorStop(0, `rgba(255, 224, 240, ${0.65 * flicker})`);
+        halo.addColorStop(0.45, `rgba(247, 150, 185, ${0.26 * flicker})`);
+        halo.addColorStop(1, 'rgba(247, 127, 152, 0)');
+      } else if (l.tone === 'peach') {
+        halo.addColorStop(0, `rgba(255, 232, 198, ${0.58 * flicker})`);
+        halo.addColorStop(0.45, `rgba(255, 168, 124, ${0.24 * flicker})`);
+        halo.addColorStop(1, 'rgba(255, 140, 100, 0)');
+      } else {
+        halo.addColorStop(0, `rgba(255, 234, 158, ${0.6 * flicker})`);
+        halo.addColorStop(0.45, `rgba(246, 190, 92, ${0.24 * flicker})`);
+        halo.addColorStop(1, 'rgba(235, 150, 72, 0)');
+      }
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(lx, ly, bh * 1.85, 0, Math.PI * 2);
+      ctx.arc(lx, ly, haloR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Paper lantern body
+      // Swaying silk tassel beneath near/mid lanterns
+      if (l.depth !== 'far') {
+        const tasselEndX = lx - sway * 3.8 * l.scale;
+        ctx.strokeStyle = l.tone === 'rose' ? 'rgba(255, 190, 212, 0.85)' : 'rgba(246, 200, 103, 0.85)';
+        ctx.lineWidth = Math.max(1, 1.4 * l.scale);
+        ctx.beginPath();
+        ctx.moveTo(lx, ly + bh * 0.52);
+        ctx.quadraticCurveTo(lx - sway * 1.6, ly + bh * 0.72, tasselEndX, ly + bh * 0.96);
+        ctx.stroke();
+        ctx.fillStyle = '#ffd98a';
+        ctx.beginPath();
+        ctx.arc(tasselEndX, ly + bh * 0.98, Math.max(1.2, 2.2 * l.scale), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tapered silk body
       const bodyGrad = ctx.createLinearGradient(lx, ly - bh / 2, lx, ly + bh / 2);
-      if (l.custom) {
-        bodyGrad.addColorStop(0, '#ffeef5');
-        bodyGrad.addColorStop(0.55, '#ffc2d6');
-        bodyGrad.addColorStop(1, '#f6b95b');
+      if (l.tone === 'rose') {
+        bodyGrad.addColorStop(0, '#fff2f7');
+        bodyGrad.addColorStop(0.5, '#ffb7d0');
+        bodyGrad.addColorStop(1, '#f4a964');
+      } else if (l.tone === 'peach') {
+        bodyGrad.addColorStop(0, '#fff5e4');
+        bodyGrad.addColorStop(0.52, '#ffbe8e');
+        bodyGrad.addColorStop(1, '#e67d68');
       } else {
-        bodyGrad.addColorStop(0, '#fff7d6');
-        bodyGrad.addColorStop(0.6, '#f9c066');
-        bodyGrad.addColorStop(1, '#ea8262');
+        bodyGrad.addColorStop(0, '#fffbe0');
+        bodyGrad.addColorStop(0.55, '#f9c868');
+        bodyGrad.addColorStop(1, '#e87e58');
       }
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, [bw * 0.44, bw * 0.44, bw * 0.28, bw * 0.28]);
+      ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, [bw * 0.45, bw * 0.45, bw * 0.3, bw * 0.3]);
       ctx.fill();
 
-      // Warm candle core
-      ctx.fillStyle = `rgba(255, 252, 230, ${0.95 * flicker})`;
+      // Subtle inner silk ribs
+      if (l.scale > 0.58) {
+        ctx.strokeStyle = 'rgba(195, 110, 62, 0.28)';
+        ctx.lineWidth = Math.max(0.7, 0.9 * l.scale);
+        ctx.beginPath();
+        ctx.ellipse(lx, ly, bw * 0.25, bh * 0.48, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Decorative gold top & bottom rims
+        ctx.fillStyle = '#e5a94c';
+        ctx.fillRect(lx - bw * 0.34, ly - bh * 0.52, bw * 0.68, Math.max(1.5, 2.2 * l.scale));
+        ctx.fillRect(lx - bw * 0.28, ly + bh * 0.48, bw * 0.56, Math.max(1.5, 2.2 * l.scale));
+      }
+
+      // Warm candle flame core
+      ctx.fillStyle = `rgba(255, 253, 232, ${0.98 * flicker})`;
       ctx.beginPath();
-      ctx.arc(lx, ly + bh * 0.24, Math.max(2, bw * 0.16), 0, Math.PI * 2);
+      ctx.arc(lx, ly + bh * 0.22, Math.max(1.8, bw * 0.17), 0, Math.PI * 2);
       ctx.fill();
 
       // Optional floating wish label
       if (l.label) {
-        ctx.font = `500 ${Math.max(10, Math.round(11 * l.scale))}px "Be Vietnam Pro", sans-serif`;
+        ctx.font = `500 ${Math.max(10, Math.round(11 * Math.min(1.15, l.scale)))}px "Be Vietnam Pro", sans-serif`;
         const metrics = ctx.measureText(l.label);
-        const padX = 7;
+        const padX = 8;
         const tw = metrics.width + padX * 2;
         const th = 19;
-        ctx.fillStyle = 'rgba(11, 13, 27, 0.72)';
+        ctx.fillStyle = 'rgba(11, 13, 27, 0.74)';
         ctx.beginPath();
-        ctx.roundRect(lx - tw / 2, ly + bh / 2 + 5, tw, th, 9);
+        ctx.roundRect(lx - tw / 2, ly + bh / 2 + 8, tw, th, 9);
         ctx.fill();
-        ctx.fillStyle = '#fff5dc';
+        ctx.fillStyle = '#fff6dc';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(l.label, lx, ly + bh / 2 + 5 + th / 2);
+        ctx.fillText(l.label, lx, ly + bh / 2 + 8 + th / 2);
       }
 
       // Soft lake reflection
@@ -989,9 +1131,9 @@
       if (ly < wl) {
         const refY = wl + (wl - ly) * 0.24;
         if (refY < h) {
-          ctx.fillStyle = `rgba(255, 198, 120, ${0.14 * flicker})`;
+          ctx.fillStyle = `rgba(255, 198, 120, ${0.18 * flicker})`;
           ctx.beginPath();
-          ctx.ellipse(lx, refY, bw * 0.9, 3.2 * l.scale, 0, 0, Math.PI * 2);
+          ctx.ellipse(lx, refY, bw * 0.95, 3.6 * l.scale, 0, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -1060,10 +1202,26 @@
         if (l.y < -80) lanterns.splice(i, 1);
       }
 
-      // Fireworks (additive glow + lake reflections)
+      // Sky flash halos & Fireworks (silky 6-point trails + additive glow + lake reflections)
       const wl = waterLineY();
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        const f = flashes[i];
+        f.life += 1;
+        const fa = Math.max(0, 1 - f.life / f.maxLife);
+        const fg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * (1 + f.life * 0.04));
+        fg.addColorStop(0, `rgba(255, 245, 224, ${fa * 0.42})`);
+        fg.addColorStop(0.5, `rgba(255, 188, 210, ${fa * 0.16})`);
+        fg.addColorStop(1, 'rgba(255, 160, 180, 0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius * (1 + f.life * 0.04), 0, Math.PI * 2);
+        ctx.fill();
+        if (f.life >= f.maxLife) flashes.splice(i, 1);
+      }
+
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.prevX = r.x;
@@ -1072,9 +1230,9 @@
         r.y += r.vy;
         r.framesLeft -= 1;
 
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.94;
         ctx.strokeStyle = r.color;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         ctx.moveTo(r.prevX, r.prevY);
         ctx.lineTo(r.x, r.y);
@@ -1082,7 +1240,7 @@
 
         ctx.fillStyle = '#fffdf5';
         ctx.beginPath();
-        ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, 3.2, 0, Math.PI * 2);
         ctx.fill();
 
         if (r.framesLeft <= 0 || r.y <= r.targetY) {
@@ -1093,8 +1251,9 @@
 
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
-        p.prevX = p.x;
-        p.prevY = p.y;
+        p.trail.push([p.x, p.y]);
+        if (p.trail.length > 6) p.trail.shift();
+
         p.x += p.vx;
         p.y += p.vy;
         p.vx *= p.drag;
@@ -1102,31 +1261,36 @@
         p.life += 1;
 
         let alpha = Math.max(0, 1 - p.life / p.maxLife);
-        if (p.twinkle && p.life > p.maxLife * 0.45 && Math.random() < 0.35) alpha *= 0.25;
+        if (p.twinkle && p.life > p.maxLife * 0.42 && Math.random() < 0.35) alpha *= 0.25;
 
         if (p.y < wl) {
-          ctx.globalAlpha = alpha * 0.95;
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = p.size;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(p.prevX, p.prevY);
-          ctx.lineTo(p.x, p.y);
-          ctx.stroke();
+          if (p.trail.length > 1) {
+            ctx.strokeStyle = p.color;
+            ctx.lineCap = 'round';
+            for (let k = 1; k < p.trail.length; k++) {
+              const frac = k / p.trail.length;
+              ctx.globalAlpha = alpha * frac * 0.85;
+              ctx.lineWidth = p.size * frac;
+              ctx.beginPath();
+              ctx.moveTo(p.trail[k - 1][0], p.trail[k - 1][1]);
+              ctx.lineTo(p.trail[k][0], p.trail[k][1]);
+              ctx.stroke();
+            }
+          }
 
-          ctx.globalAlpha = alpha * 0.78;
+          ctx.globalAlpha = alpha * 0.85;
           ctx.fillStyle = '#fffaf0';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, Math.max(0.9, p.size * 0.58), 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, Math.max(0.9, p.size * 0.62), 0, Math.PI * 2);
           ctx.fill();
 
-          const refY = wl + (wl - p.y) * 0.32;
+          const refY = wl + (wl - p.y) * 0.34;
           if (refY > wl && refY < h) {
-            const ripple = Math.sin(refY * 0.34 + p.life * 0.22) * 3.5;
-            ctx.globalAlpha = alpha * 0.28;
+            const ripple = Math.sin(refY * 0.34 + p.life * 0.22) * 3.8;
+            ctx.globalAlpha = alpha * 0.3;
             ctx.fillStyle = p.color;
             ctx.beginPath();
-            ctx.ellipse(p.x + ripple, refY, p.size * 2.2, p.size * 0.75, 0, 0, Math.PI * 2);
+            ctx.ellipse(p.x + ripple, refY, p.size * 2.4, p.size * 0.8, 0, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -1185,7 +1349,11 @@
       const isCustom = filmWishIdx < customWishes.length;
       filmWishIdx += 1;
       if (posterEl && !posterEl.hidden) posterEl.hidden = true;
-      spawnLantern(0.2 + Math.random() * 0.6, wish, isCustom ? 1.15 : 0.92, isCustom);
+      // Release a lush 3-lantern mini-wave (hero wish + 2 ornate companions)
+      const baseX = 0.25 + Math.random() * 0.5;
+      spawnLantern(baseX, wish, isCustom ? 1.22 : 1.02, isCustom, 'near');
+      spawnLantern(Math.max(0.08, baseX - 0.14), '', null, false, 'mid');
+      spawnLantern(Math.min(0.92, baseX + 0.14), '', null, false, 'far');
       playLanternChime(filmWishIdx);
       rotateBlessing();
     });
