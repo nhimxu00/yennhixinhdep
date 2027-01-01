@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15182f">
+  <title>01.01.2027 · Mùa mới của khu vườn nhỏ | Năm Đinh Mùi gửi Yến Nhi</title>
+  <meta name="description" content="Khoảnh khắc đầu năm mới 01 tháng 01 năm 2027 (năm Đinh Mùi) — Phần II cốt truyện Chibi tiếp nối Đóa Hoa Không Vội Nở, sân khấu pháo hoa đêm giao thừa, đèn trời ước nguyện, album sắc xuân và lá thư đầu năm Hoàng Cao Minh gửi Yến Nhi.">
+  <meta property="og:title" content="01.01.2027 · Mùa mới của khu vườn nhỏ | Năm Đinh Mùi gửi Yến Nhi">
+  <meta property="og:description" content="Đi qua những cơn mưa tháng Chín và những ngày hồi phục tháng Mười, khu vườn nhỏ đón bình minh năm Đinh Mùi 2027 cùng bé dê nhỏ, đèn trời ước nguyện và màn pháo hoa dịu dàng.">
+  <meta property="og:image" content="https://nhimxu00.github.io/yennhixinhdep/assets/images/story/chibi-lanterns.jpg">
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&family=Comfortaa:wght@500;600;700&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Mali:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/moments.css">
+  <link rel="stylesheet" href="css/new-year.css">
+  <script src="js/moments.js" defer></script>
+  <script src="js/new-year.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/private-inbox.js" defer></script>
+</head>
+<body class="new-year-page">
+  <a class="memory-skip" href="#mo-dau-2027">Đến câu chuyện năm mới</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="momentProgress"></span></div>
+  <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-sky" aria-hidden="true">
+    <div class="stars-bg"></div>
+    <div class="fireflies">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <!-- Dải đèn lồng giao thừa dịu êm ở phía trên Hero -->
+  <div class="lantern-garland" id="lanternGarland" aria-hidden="true">
+    <div class="lantern-wire"></div>
+    <div class="lantern-row">
+      <div class="lantern-item lantern-item--gold"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--rose"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--peach"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--lavender"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--gold"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--rose"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--peach"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+      <div class="lantern-item lantern-item--lavender"><span class="lantern-cord"></span><span class="lantern-body"></span><span class="lantern-tassel"></span></div>
+    </div>
+  </div>
+
+  <header class="memory-nav">
+    <a class="memory-brand" href="index.html" aria-label="Về dòng thời gian của Yến Nhi">Yến Nhi <span aria-hidden="true">✿</span></a>
+    <span class="memory-nav__note">Mỗi ngày đáng nhớ, một chút yêu thương.</span>
+    <div class="ny-nav-actions">
+      <button class="ny-nav-audio music-button" type="button" data-ny-music-toggle aria-pressed="false" title="Bật hoặc tắt nhạc đón năm mới 2027">
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span data-ny-music-label>Bật nhạc</span>
+      </button>
+      <a class="memory-nav__link" href="index.html#cac-moc">← Dòng thời gian <span aria-hidden="true">✧</span></a>
+    </div>
+  </header>
+
+  <audio id="newYearSong" loop preload="auto"><source src="assets/audio/dem-giao-thua-2027.mp3" type="audio/mpeg"></audio>
+  <audio id="momentSong" loop preload="auto"><source src="assets/audio/a-thousand-years.mp3" type="audio/mpeg"></audio>
+  <p class="sr-only" data-ny-status role="status"></p>
+
+  <button class="ny-mini-audio" type="button" data-ny-music-toggle aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền" title="Bật / Tắt nhạc nền">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero moment-hero ny-hero" id="top" aria-labelledby="ny-hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img class="hero__image" src="assets/images/story/chibi-lanterns.jpg" alt="Hai bạn Chibi cùng bé dê nhỏ Đinh Mùi thả đèn trời trên cầu gỗ đêm giao thừa giữa pháo hoa pastel" fetchpriority="high">
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span aria-hidden="true">✦</span>
+          <time datetime="2027-01-01">01 · 01 · 2027</time>
+          <span>· Đinh Mùi</span>
+          <span aria-hidden="true">✦</span>
+        </div>
+        <p class="hero__subtitle">Phần II · Tiếp nối Đóa Hoa Không Vội Nở</p>
+        <h1 class="hero__title" id="ny-hero-title">Mùa Mới Của<br>Khu Vườn Nhỏ</h1>
+        <p class="hero__desc">
+          Qua những ngày mưa và những ngày hồi phục,<br>
+          chào bình minh đầu tiên của năm 2027 cùng em.
+        </p>
+        <div class="ny-hero-actions">
+          <a class="cta-button ny-cta" href="#mo-dau-2027">
+            <span>Mở chương 2027</span>
+            <span class="cta-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="ny-hero-subcta" href="#fireworksTheater">
+            <span aria-hidden="true">🎆</span> Đêm Giao Thừa 2027
+          </a>
+        </div>
+        <p class="hero-personal-note">Đi thật chậm qua từng trang nhỏ này nhé.</p>
+
+        <nav class="moment-switch" aria-label="Chọn khoảnh khắc">
+          <a href="sinh-nhat.html">
+            <span class="moment-switch__icon" aria-hidden="true">❀</span>
+            <span><time datetime="2026-09-10">10.09.2026</time><small>Sinh nhật của em</small></span>
+          </a>
+          <span class="moment-switch__line" aria-hidden="true"></span>
+          <a href="binh-yen.html">
+            <span class="moment-switch__icon" aria-hidden="true">♡</span>
+            <span><time datetime="2026-10-25">25.10.2026</time><small>Một lá thư bình yên</small></span>
+          </a>
+          <span class="moment-switch__line" aria-hidden="true"></span>
+          <a href="nam-moi.html" aria-current="page">
+            <span class="moment-switch__icon" aria-hidden="true">✦</span>
+            <span><time datetime="2027-01-01">01.01.2027</time><small>Mùa mới 2027</small></span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- PROLOGUE + JOURNEY RIBBON -->
+    <section class="section ny-prologue" id="mo-dau-2027" aria-labelledby="ny-prologue-title">
+      <div class="container container--narrow">
+        <div class="quote-card" data-reveal>
+          <span class="memory-kicker">01 THÁNG 01, 2027 · ĐINH MÙI</span>
+          <span class="quote-flower" aria-hidden="true">✦</span>
+          <h2 id="ny-prologue-title">Năm mới không cần hứa lớn,<br>chỉ mong <span>lòng em thật êm.</span></h2>
+          <p>
+            Tháng Chín, anh chúc đóa hoa nhỏ được nở theo nhịp của riêng em.<br>
+            Tháng Mười, anh gửi một cái nắm tay đi qua những ngày hồi phục.<br>
+            Sáng đầu năm Đinh Mùi 2027, chỉ mong em khỏe mạnh, bình an và luôn nhẹ lòng.
+          </p>
+
+          <ol class="ny-journey-ribbon" aria-label="Hành trình ba dấu mốc">
+            <li>
+              <span class="ny-journey-dot" aria-hidden="true">❀</span>
+              <time datetime="2026-09-10">10 · 09 · 2026</time>
+              <small>Sinh nhật</small>
+            </li>
+            <li>
+              <span class="ny-journey-dot" aria-hidden="true">♡</span>
+              <time datetime="2026-10-25">25 · 10 · 2026</time>
+              <small>Bình yên</small>
+            </li>
+            <li class="is-current">
+              <span class="ny-journey-dot" aria-hidden="true">✦</span>
+              <time datetime="2027-01-01">01 · 01 · 2027</time>
+              <small>Năm mới</small>
+            </li>
+          </ol>
+
+          <span class="sender-hand">Chào 2027, Yến Nhi.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-CHAPTER STORYBOOK -->
+    <section class="storybook-section section" id="storyChapters" aria-label="Phần II cốt truyện Chibi: Mùa Mới Của Khu Vườn Nhỏ">
+      <div class="container">
+        <div class="section-heading text-center" data-reveal>
+          <span class="sub-heading">Phần II · Đinh Mùi 2027</span>
+          <h2 class="main-heading">Mùa Mới Của Khu Vườn</h2>
+          <div class="heading-ornament" aria-hidden="true">✦ ❀ ✦</div>
+        </div>
+
+        <div class="chapters-wrapper">
+          <!-- CHƯƠNG 01 -->
+          <article class="chapter-card" id="ny-chap1" data-reveal>
+            <button class="chapter-card__art ny-art-btn" type="button"
+              data-lightbox-src="assets/images/story/chibi-year-end.jpg"
+              data-lightbox-caption="Chương 01 · Đêm cuối năm ấm áp trên hiên gỗ bên phố sông cùng ly trà nóng và bé dê bông Đinh Mùi.">
+              <img src="assets/images/story/chibi-year-end.jpg"
+                alt="Chibi Yến Nhi và Minh ngồi uống trà ấm trên hiên gỗ đêm cuối năm cùng bé dê bông nhỏ Đinh Mùi" width="1344" height="756" loading="lazy">
+              <div class="chapter-tag">Chương 01</div>
+              <span class="ny-art-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <div class="chapter-card__text">
+              <div class="chapter-badge">Khép lại 2026</div>
+              <h3 class="chapter-title">Cảm Ơn Em Đã Can Đảm</h3>
+              <p>
+                Nếu năm 2026 là một cuốn sổ nhỏ, hẳn có những trang ẩm ướt mưa giông, những khoảng lặng em phải tự ôm nỗi lo của riêng mình, và cả những ngày hồi phục chẳng hề dễ dàng chút nào.
+              </p>
+              <p>
+                Tối cuối năm, không cần tổng kết những điều lớn lao. Chỉ cần ngồi bên hiên gỗ nghe ấm trà reo nhẹ, có bé dê bông hiền hòa của năm Đinh Mùi khẽ dụi đầu bên cạnh, và anh muốn nói một câu thật giản dị: <strong>cảm ơn em vì đã đi qua năm cũ thật can đảm.</strong>
+              </p>
+              <div class="chapter-highlight">
+                <span>✦ Đôi khi, bước sang năm mới lành lặn và bình an đã là món quà đẹp nhất rồi.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHƯƠNG 02 (LỰA CHỌN NHẸ 2026 -> 2027) -->
+          <article class="chapter-card ny-chapter-wide" id="ny-chap2" data-reveal>
+            <div class="ny-split-header">
+              <button class="chapter-card__art ny-art-btn" type="button"
+                data-lightbox-src="assets/images/story/chibi-ny-wishes.jpg"
+                data-lightbox-caption="Chương 02 · Buộc những dải ruy-băng điều ước dịu dàng lên nhành hoa xuân cùng bé dê nhỏ Đinh Mùi.">
+                <img src="assets/images/story/chibi-ny-wishes.jpg"
+                  alt="Hai bạn Chibi buộc dây ước nguyện pastel lên cây hoa xuân dưới đèn lồng cùng bé dê nhỏ Đinh Mùi" width="1344" height="756" loading="lazy">
+                <div class="chapter-tag">Chương 02</div>
+                <span class="ny-art-zoom" aria-hidden="true">⤢</span>
+              </button>
+              <div class="ny-split-header__text">
+                <div class="chapter-badge">Ước nguyện đầu năm</div>
+                <h3 class="chapter-title">Cất Âu Lo, Giữ Bình Yên</h3>
+                <p class="ny-chapter-lead">
+                  Chọn một điều muốn để lại 2026 và một điều muốn mang sang 2027 — lựa chọn của em sẽ khẽ hiện ở cuối lá thư.
+                </p>
+              </div>
+            </div>
+
+            <div class="choice-columns">
+              <div class="choice-column">
+                <h4 class="choice-column__title"><span aria-hidden="true">🍃</span> Để lại 2026</h4>
+                <div class="choice-grid" role="group" aria-label="Điều em muốn cất lại năm 2026">
+                  <button class="choice-chip" type="button" data-choice-group="leave" data-choice-id="sleep" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🌙</span>
+                    <span>Những đêm khó ngủ &amp; nghĩ suy dồn nén</span>
+                  </button>
+                  <button class="choice-chip" type="button" data-choice-group="leave" data-choice-id="strong" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🌧️</span>
+                    <span>Nỗi áp lực lúc nào cũng phải cố tỏ ra ổn</span>
+                  </button>
+                  <button class="choice-chip" type="button" data-choice-group="leave" data-choice-id="silence" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🥀</span>
+                    <span>Những điều muốn nói mà chưa cất thành lời</span>
+                  </button>
+                  <button class="choice-chip" type="button" data-choice-group="leave" data-choice-id="recovery" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🩹</span>
+                    <span>Sự mệt mỏi của những ngày hồi phục</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="choice-column">
+                <h4 class="choice-column__title"><span aria-hidden="true">✨</span> Mang sang 2027</h4>
+                <div class="choice-grid" role="group" aria-label="Điều em muốn mang theo sang năm 2027">
+                  <button class="choice-chip choice-chip--carry" type="button" data-choice-group="carry" data-choice-id="lightness" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🌤️</span>
+                    <span>Những buổi sáng thức dậy thật nhẹ lòng</span>
+                  </button>
+                  <button class="choice-chip choice-chip--carry" type="button" data-choice-group="carry" data-choice-id="own-pace" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🪴</span>
+                    <span>Nhịp đi chậm rãi theo đúng cách của riêng em</span>
+                  </button>
+                  <button class="choice-chip choice-chip--carry" type="button" data-choice-group="carry" data-choice-id="ordinary-peace" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">☀️</span>
+                    <span>Những ngày bình thường mà thật bình yên</span>
+                  </button>
+                  <button class="choice-chip choice-chip--carry" type="button" data-choice-group="carry" data-choice-id="bloom" aria-pressed="false">
+                    <span class="choice-chip__icon" aria-hidden="true">🌸</span>
+                    <span>Can đảm tự do nở hoa vào mùa em chọn</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="choice-reflection speech-bubble speech-bubble--him" id="choiceReflection" role="status" aria-live="polite">
+              <span class="speech-avatar" aria-hidden="true">🌱</span>
+              <div class="choice-reflection__body">
+                <p id="choiceReflectionText">Em cứ chọn thong thả theo lòng mình hôm nay. Cái nào em muốn bỏ lại thì để khu vườn giữ giúp, còn điều em muốn mang đi, mình gói thật kỹ trên nhành hoa xuân sang năm mới nhé.</p>
+                <button class="choice-reset-btn" id="resetChoicesBtn" type="button" hidden>Chọn lại</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHƯƠNG 03 (THẢ ĐÈN TRỜI 00:00 -> BÌNH MINH) -->
+          <article class="chapter-card chapter-card--garden ny-lantern-chapter" id="lanternZone" data-reveal>
+            <div class="chapter-tag">Chương 03</div>
+            <div class="chapter-badge">Khoảnh khắc 00:00</div>
+            <h3 class="chapter-title">Đèn Trời 2027</h3>
+            <p class="garden-subtitle">
+              Thả 4 chiếc đèn trời lời chúc để đêm giao thừa chuyển dần sang bình minh.
+            </p>
+
+            <div class="garden-interactive lantern-interactive" id="interactiveSky" style="--dawn: 0">
+              <div class="garden-visual sky-visual">
+                <img class="garden-img sky-img sky-img--night" src="assets/images/story/chibi-lanterns.jpg"
+                  alt="Đêm giao thừa trên cầu gỗ thả đèn trời cùng bé dê nhỏ Đinh Mùi 2027" width="1344" height="756">
+                <img class="garden-img sky-img sky-img--dawn" src="assets/images/story/chibi-new-year-dawn.jpg"
+                  alt="Bình minh đầu tiên trên biển mây cùng hai bạn Chibi và bé dê nhỏ Đinh Mùi" width="1344" height="756">
+                <div class="sky-dawn-halo" aria-hidden="true"></div>
+                <div class="garden-badge-pill">
+                  <span id="lanternCount">0</span> / 4 Đèn Trời
+                </div>
+                <div class="lantern-layer" id="lanternLayer" aria-hidden="true"></div>
+              </div>
+
+              <div class="garden-control-box">
+                <div class="wish-card-display" id="lanternDisplay" role="status" aria-live="polite">
+                  <span class="wish-icon" id="lanternIcon">🏮</span>
+                  <p id="lanternText">Chạm nút bên dưới để thả chiếc đèn trời đầu tiên của năm Đinh Mùi 2027 nhé...</p>
+                </div>
+
+                <div class="wish-indicators" id="lanternDots" aria-hidden="true">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+
+                <button class="lantern-action-btn" id="releaseLanternBtn" type="button">
+                  <span class="lantern-action-icon" aria-hidden="true">🏮</span>
+                  <span id="releaseLanternLabel">Thả một chiếc đèn trời</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Ô tự gõ điều ước riêng của Yến Nhi -->
+            <div class="custom-wish-panel">
+              <form class="custom-wish-form" id="customWishForm" novalidate>
+                <label class="custom-wish-label" for="customWishInput">
+                  <span aria-hidden="true">✧</span> Gửi thêm điều ước của riêng em
+                </label>
+                <div class="custom-wish-row">
+                  <input id="customWishInput" type="text" maxlength="120" autocomplete="off"
+                    placeholder="Điều ước của em sẽ cùng bay lên trong Đêm Giao Thừa 2027...">
+                  <button class="custom-wish-submit" type="submit">Thả đèn của em <span aria-hidden="true">✨</span></button>
+                </div>
+                <p class="custom-wish-feedback" id="customWishFeedback" role="status" aria-live="polite"></p>
+              </form>
+
+              <div class="saved-wishes" id="savedWishesWrap" hidden>
+                <span class="saved-wishes__title">Những chiếc đèn em đã thả:</span>
+                <ul class="saved-wishes__list" id="savedWishesList"></ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHƯƠNG 04 (BỐN MÙA 2027) -->
+          <article class="chapter-card ny-chapter-wide ny-seasons-chapter" id="ny-chap4" data-reveal>
+            <div class="ny-split-header">
+              <button class="chapter-card__art ny-art-btn" type="button"
+                data-lightbox-src="assets/images/story/chibi-four-seasons.jpg"
+                data-lightbox-caption="Chương 04 · Con đường bốn mùa dịu dàng của năm 2027 do bé dê bông Đinh Mùi dẫn lối.">
+                <img src="assets/images/story/chibi-four-seasons.jpg"
+                  alt="Bé dê bông nhỏ Đinh Mùi đeo giỏ cánh hoa dẫn lối trên con đường bốn mùa Xuân Hạ Thu Đông" width="1344" height="756" loading="lazy">
+                <div class="chapter-tag">Chương 04</div>
+                <span class="ny-art-zoom" aria-hidden="true">⤢</span>
+              </button>
+              <div class="ny-split-header__text">
+                <div class="chapter-badge">Bốn mùa 2027</div>
+                <h3 class="chapter-title">Bốn Mùa Dịu Dàng</h3>
+                <p>
+                  Bốn chiếc phong bì nhỏ cho Xuân · Hạ · Thu · Đông — chạm mở từng mùa nhé.
+                </p>
+                <div class="seasons-meta-row">
+                  <p class="seasons-progress" id="seasonsProgress" role="status" aria-live="polite">0 / 4 mùa đã mở</p>
+                  <button class="seasons-open-all" id="openAllSeasonsBtn" type="button">Mở cả 4 mùa</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="seasons-grid">
+              <button class="season-card season-card--spring" type="button" data-season="spring" aria-expanded="false" aria-controls="seasonNoteSpring">
+                <div class="season-card__top">
+                  <span class="season-card__icon" aria-hidden="true">🌸</span>
+                  <div>
+                    <span class="season-card__eyebrow">MÙA 01 · XUÂN</span>
+                    <strong>Mầm Mới</strong>
+                  </div>
+                  <span class="season-card__state" aria-hidden="true">Mở</span>
+                </div>
+                <div class="season-card__note" id="seasonNoteSpring" hidden>
+                  <p>Chúc em bắt đầu năm mới không vội vàng — như hạt mầm chỉ khẽ nảy khi đất đủ ấm. Có những khởi đầu trông thật nhỏ bé, nhưng lại mang rất nhiều bình yên cho suốt cả năm dài.</p>
+                  <span class="season-card__wish-tag">Mong em: Khởi đầu nhẹ nhàng</span>
+                </div>
+              </button>
+
+              <button class="season-card season-card--summer" type="button" data-season="summer" aria-expanded="false" aria-controls="seasonNoteSummer">
+                <div class="season-card__top">
+                  <span class="season-card__icon" aria-hidden="true">☀️</span>
+                  <div>
+                    <span class="season-card__eyebrow">MÙA 02 · HẠ</span>
+                    <strong>Nắng Dịu</strong>
+                  </div>
+                  <span class="season-card__state" aria-hidden="true">Mở</span>
+                </div>
+                <div class="season-card__note" id="seasonNoteSummer" hidden>
+                  <p>Chúc những ngày oi bức hay bận rộn vẫn luôn có một khoảng bóng mát để em dừng chân thở chậm, uống một ngụm nước mát và đặt cảm xúc của chính mình lên trước tiên.</p>
+                  <span class="season-card__wish-tag">Mong em: Nhiều khoảng nghỉ mát lành</span>
+                </div>
+              </button>
+
+              <button class="season-card season-card--autumn" type="button" data-season="autumn" aria-expanded="false" aria-controls="seasonNoteAutumn">
+                <div class="season-card__top">
+                  <span class="season-card__icon" aria-hidden="true">🍂</span>
+                  <div>
+                    <span class="season-card__eyebrow">MÙA 03 · THU</span>
+                    <strong>Nhắc Nhớ</strong>
+                  </div>
+                  <span class="season-card__state" aria-hidden="true">Mở</span>
+                </div>
+                <div class="season-card__note" id="seasonNoteAutumn" hidden>
+                  <p>Mùa có ngày sinh nhật em (10/09) và dấu mốc em từng rất can đảm (25/10). Mong mùa thu 2027 chỉ còn đầy nắng dịu, sức khỏe vững vàng và những nụ cười nhẹ nhõm.</p>
+                  <span class="season-card__wish-tag">Mong em: Khỏe khoắn &amp; rạng rỡ</span>
+                </div>
+              </button>
+
+              <button class="season-card season-card--winter" type="button" data-season="winter" aria-expanded="false" aria-controls="seasonNoteWinter">
+                <div class="season-card__top">
+                  <span class="season-card__icon" aria-hidden="true">🕯️</span>
+                  <div>
+                    <span class="season-card__eyebrow">MÙA 04 · ĐÔNG</span>
+                    <strong>Ấm Áp</strong>
+                  </div>
+                  <span class="season-card__state" aria-hidden="true">Mở</span>
+                </div>
+                <div class="season-card__note" id="seasonNoteWinter" hidden>
+                  <p>Chúc những buổi tối cuối năm luôn đủ ấm áp để em ngủ thật ngon giấc, lòng bớt âu lo, và biết rằng phía sau luôn có một khoảng trời bình yên kiên nhẫn đợi em.</p>
+                  <span class="season-card__wish-tag">Mong em: Giấc ngủ êm &amp; ấm áp</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="seasons-complete" id="seasonsComplete" role="status" hidden>
+              <span aria-hidden="true">✦</span>
+              <p>Cả bốn mùa của năm Đinh Mùi 2027 đều đã mở ra rồi. Dù mùa nào nắng ấm hay mưa bay, anh vẫn mong em luôn được dịu dàng với chính mình.</p>
+            </div>
+          </article>
+
+          <!-- CHƯƠNG 05 -->
+          <article class="chapter-card chapter-card--reverse" id="ny-chap5" data-reveal>
+            <button class="chapter-card__art ny-art-btn" type="button"
+              data-lightbox-src="assets/images/story/chibi-new-year-dawn.jpg"
+              data-lightbox-caption="Chương 05 · Bình minh đầu tiên của năm Đinh Mùi 2027 trên biển mây hồng vàng.">
+              <img src="assets/images/story/chibi-new-year-dawn.jpg"
+                alt="Hai bạn Chibi ôm đóa hoa hồng cùng bé dê nhỏ Đinh Mùi đón bình minh trên biển mây 2027" width="1344" height="756" loading="lazy">
+              <div class="chapter-tag">Chương 05</div>
+              <span class="ny-art-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <div class="chapter-card__text">
+              <div class="chapter-badge">01 · 01 · 2027</div>
+              <h3 class="chapter-title">Bình Minh Đầu Năm</h3>
+              <p>
+                Ánh nắng đầu năm không chói gắt — chỉ hồng dịu và ấm áp, đủ để hong khô những giọt sương còn sót lại trên cánh hoa.
+              </p>
+              <p>
+                Anh vẫn giữ lời hứa cũ: không hối thúc, không đặt thêm kỳ vọng làm em mỏi mệt. Chỉ chúc em một năm mới thật khỏe và thật yên.
+              </p>
+              <a href="#fireworksTheater" class="btn-jump-cake ny-jump-letter">
+                <span>Đón Đêm Giao Thừa 2027 🎆</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC NEW YEAR SHORT FILM: SKY LANTERNS & FIREWORKS -->
+    <section class="ny-celebration section" id="newYearZone" aria-labelledby="nyCelebrationHeading">
+      <div class="container">
+        <div class="ny-fireworks-theater ny-cinema" id="fireworksTheater" data-reveal>
+          <div class="fw-header text-center">
+            <div class="bday-confetti-badge ny-date-badge">🎆 00:00 · 01 · 01 · 2027</div>
+            <h2 id="nyCelebrationHeading" class="bday-main-title fw-title">
+              Đêm Giao Thừa<br><span class="highlight-name">2027</span>
+            </h2>
+            <p class="fw-lead">
+              60 giây biển đèn trời, màn pháo hoa chùm vang rộn rã bên mặt hồ và khúc nhạc hòa tấu đón năm mới Đinh Mùi.
+            </p>
+          </div>
+
+          <div class="fw-stage cinema-screen" id="fireworksStage" data-scene="1" role="region" aria-label="Đêm Giao Thừa 2027: thả đèn trời, bắn pháo hoa kèm âm thanh và nhạc đón năm mới">
+            <!-- 5 Crossfading Illustrated Scene Backdrops -->
+            <div class="cinema-backdrops" aria-hidden="true">
+              <div class="cinema-bg cinema-bg--1" style="background-image: url('assets/images/story/chibi-year-end.jpg')"></div>
+              <div class="cinema-bg cinema-bg--2" style="background-image: url('assets/images/story/chibi-lanterns.jpg')"></div>
+              <div class="cinema-bg cinema-bg--3" style="background-image: url('assets/images/story/chibi-lanterns.jpg')"></div>
+              <div class="cinema-bg cinema-bg--4" style="background-image: url('assets/images/story/chibi-ny-fireworks.jpg')"></div>
+              <div class="cinema-bg cinema-bg--5" style="background-image: url('assets/images/story/chibi-new-year-dawn.jpg')"></div>
+              <div class="cinema-vignette"></div>
+            </div>
+
+            <div class="fw-stage__stars" aria-hidden="true"></div>
+            <canvas id="theaterFireworksCanvas" class="fw-stage__canvas"></canvas>
+
+            <!-- Top Cinema Letterbox HUD -->
+            <div class="fw-hud fw-hud--top cinema-topbar">
+              <span class="fw-pill cinema-scene-pill" id="cinemaSceneBadge">✦ CẢNH 01 / 05 · ĐÊM CUỐI NĂM</span>
+              <div class="cinema-top-right">
+                <span class="fw-pill cinema-clock" id="cinemaClock">00:00 / 01:00</span>
+                <button class="cinema-sfx-cta" id="cinemaSfxToggle" type="button" data-ny-sfx-toggle aria-pressed="true" title="Bật hoặc tắt tiếng pháo hoa">
+                  <span aria-hidden="true">🎆</span> <span data-ny-sfx-label>Tiếng pháo</span>
+                </button>
+                <button class="cinema-audio-cta" id="cinemaAudioPrompt" type="button" data-ny-music-toggle aria-pressed="false">
+                  <span aria-hidden="true">♪</span> <span data-ny-audio-cta-label>Nhạc Giao Thừa</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Countdown Overlay (Scene 3: 18s - 22s) -->
+            <div class="cinema-countdown" id="cinemaCountdown" aria-hidden="true" hidden>
+              <span class="cinema-countdown__num" id="cinemaCountdownNum">3</span>
+              <span class="cinema-countdown__label" id="cinemaCountdownLabel">Đếm ngược sang năm Đinh Mùi 2027</span>
+            </div>
+
+            <!-- Bottom Subtitle Bar -->
+            <div class="cinema-subbar">
+              <p class="cinema-subtitle" id="cinemaSubtitle" role="status" aria-live="polite">
+                Đêm cuối năm 2026 dịu êm — ngồi lại một chút cùng bé dê bông nhỏ nhé.
+              </p>
+            </div>
+
+            <!-- Closing End-Card Overlay -->
+            <div class="cinema-endcard" id="cinemaEndCard" hidden>
+              <span class="cinema-endcard__spark" aria-hidden="true">✦</span>
+              <p class="cinema-endcard__eyebrow">CHÀO NĂM ĐINH MÙI 2027</p>
+              <h3>Bình an nhé,<br>Yến Nhi.</h3>
+              <p class="cinema-endcard__sub">Mong cả bốn mùa phía trước của em đều hiền hòa và nhẹ lòng.</p>
+              <div class="cinema-endcard__actions">
+                <button class="cinema-endcard__btn" id="cinemaEndReplay" type="button">↺ Xem lại Đêm Giao Thừa</button>
+                <a class="cinema-endcard__btn cinema-endcard__btn--primary" href="#thu-2027">💌 Mở lá thư đầu năm ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cinema Transport & Scene Chapters -->
+          <div class="cinema-transport">
+            <div class="cinema-transport__row">
+              <button class="cinema-ctrl-btn cinema-ctrl-btn--play" id="cinemaPlayBtn" type="button">
+                <span aria-hidden="true" id="cinemaPlayIcon">▶</span>
+                <span id="cinemaPlayLabel">Phát</span>
+              </button>
+              <button class="cinema-ctrl-btn" id="cinemaReplayBtn" type="button" title="Xem lại từ đầu">
+                <span aria-hidden="true">↺</span> Xem lại
+              </button>
+              <input class="cinema-scrubber" id="cinemaScrub" type="range" min="0" max="60" step="0.1" value="0" aria-label="Thanh tua Đêm Giao Thừa 2027">
+              <span class="cinema-counter-mini">
+                <strong id="fwCount">0</strong> pháo · <strong id="cinemaLanternCount">0</strong> đèn
+              </span>
+            </div>
+
+            <div class="cinema-chapters" role="group" aria-label="Chuyển cảnh Đêm Giao Thừa 2027">
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="0" data-cinema-scene="1" aria-pressed="true">1. Cuối năm</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="9" data-cinema-scene="2" aria-pressed="false">2. Đèn trời</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="25" data-cinema-scene="3" aria-pressed="false">3. 00:00</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="30" data-cinema-scene="4" aria-pressed="false">4. Pháo hoa</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="50" data-cinema-scene="5" aria-pressed="false">5. Bình minh</button>
+            </div>
+          </div>
+
+          <!-- Live Interactive Actions During Film -->
+          <div class="fw-controls">
+            <button class="fw-primary-btn fw-lantern-btn" id="cinemaAddLanternBtn" type="button">
+              <span aria-hidden="true">🏮</span>
+              <span>Thả đèn</span>
+            </button>
+            <button class="fw-primary-btn" id="launchFireworksBtn" type="button">
+              <span aria-hidden="true">🎆</span>
+              <span>Bắn pháo</span>
+            </button>
+
+            <div class="fw-style-group" role="group" aria-label="Chọn kiểu pháo hoa">
+              <button class="fw-style-btn" type="button" data-fw-style="mix" aria-pressed="true">Phối hợp</button>
+              <button class="fw-style-btn" type="button" data-fw-style="cluster" aria-pressed="false">Pháo chùm</button>
+              <button class="fw-style-btn" type="button" data-fw-style="heart" aria-pressed="false">Trái tim</button>
+              <button class="fw-style-btn" type="button" data-fw-style="willow" aria-pressed="false">Liễu vàng</button>
+              <button class="fw-style-btn" type="button" data-fw-style="double-ring" aria-pressed="false">Đóa hoa</button>
+            </div>
+
+            <button class="fw-auto-btn" type="button" data-ny-track-switch>
+              <span aria-hidden="true">♫</span> <span data-ny-track-switch-short>Nhạc Giao Thừa</span>
+            </button>
+          </div>
+
+          <div class="fw-blessing-card" role="status" aria-live="polite">
+            <span class="fw-blessing-card__icon" aria-hidden="true">✦</span>
+            <p id="fireworksToast">Chúc Yến Nhi năm Đinh Mùi 2027 bình an, khỏe khoắn và mỗi sớm mai đều nhẹ lòng!</p>
+          </div>
+        </div>
+
+        <!-- 4 ĐIỀU CHÚC ĐẦU NĂM -->
+        <div class="container--narrow ny-blessings-wrap" data-reveal>
+          <div class="section-heading text-center ny-small-heading">
+            <span class="memory-kicker">BỐN ĐIỀU CHÚC 2027</span>
+            <h2 class="ny-letter-heading">Mong năm mới mang đến <span>bốn điều êm</span></h2>
+          </div>
+          <div class="wishes-quad ny-wishes-quad">
+            <div class="wish-item-card">
+              <span class="wish-item-card__icon" aria-hidden="true">🌤️</span>
+              <h4>Bình An</h4>
+              <p>Mong lòng em có nhiều ngày nắng nhẹ hơn mây giông, và mỗi đêm về đều có một giấc ngủ thật sâu.</p>
+            </div>
+            <div class="wish-item-card">
+              <span class="wish-item-card__icon" aria-hidden="true">🌿</span>
+              <h4>Khỏe Mạnh</h4>
+              <p>Sau những ngày hồi phục vất vả của năm cũ, mong cơ thể em vững vàng hơn, đi đứng nhẹ nhõm hơn mỗi ngày.</p>
+            </div>
+            <div class="wish-item-card">
+              <span class="wish-item-card__icon" aria-hidden="true">🤍</span>
+              <h4>Nhẹ Lòng</h4>
+              <p>Không cần cố gượng tỏ ra ổn. Mong em luôn được là chính mình bên những người biết lắng nghe và trân trọng.</p>
+            </div>
+            <div class="wish-item-card">
+              <span class="wish-item-card__icon" aria-hidden="true">🌸</span>
+              <h4>Tự Do Nở Hoa</h4>
+              <p>Không ai hối thúc em cả — hãy cứ lớn lên và nở rộ đúng vào mùa mà trái tim em thấy sẵn sàng nhất.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-COLUMN KEEPSAKE + WAX-SEALED LETTER -->
+        <div class="ny-letter-wrap" id="thu-2027" data-reveal>
+          <div class="section-heading text-center">
+            <span class="memory-kicker">LÁ THƯ ĐẦU NĂM</span>
+            <h2 class="ny-letter-heading">Gửi em <span>ngày đầu 2027</span></h2>
+            <p>Đọc thật chậm nhé. Không cần trả lời đâu.</p>
+          </div>
+
+          <div class="ny-letter-layout">
+            <aside class="ny-letter-keepsake">
+              <figure class="ny-polaroid">
+                <button class="ny-polaroid__img-btn" type="button"
+                  data-lightbox-src="assets/images/story/chibi-ny-tea-bloom.jpg"
+                  data-lightbox-caption="Sáng đầu năm ấm trà, lá thư sáp và bé dê nhỏ Đinh Mùi.">
+                  <img src="assets/images/story/chibi-ny-tea-bloom.jpg"
+                    alt="Khay trà ấm sáng đầu năm, lá thư niêm phong sáp và bé dê nhỏ Đinh Mùi tò mò" width="1344" height="756" loading="lazy">
+                </button>
+                <figcaption>Sáng đầu năm ấm trà, hoa nở ♡</figcaption>
+              </figure>
+              <figure class="ny-polaroid-mini">
+                <button class="ny-polaroid__img-btn" type="button"
+                  data-lightbox-src="assets/images/story/chibi-ny-lantern-street.jpg"
+                  data-lightbox-caption="Cùng bé dê nhỏ dạo bước phố đèn lồng đầu năm Đinh Mùi.">
+                  <img src="assets/images/story/chibi-ny-lantern-street.jpg"
+                    alt="Hai bạn Chibi dạo phố đèn lồng đầu năm cùng bé dê bông nhỏ Đinh Mùi" width="1344" height="756" loading="lazy">
+                </button>
+                <figcaption>Phố đèn lồng Đinh Mùi ✦</figcaption>
+              </figure>
+              <span class="ny-keepsake-note">Chúc em một năm thật êm.</span>
+            </aside>
+
+            <article class="letter-envelope ny-envelope is-sealed" id="letter-paper">
+              <div class="envelope-invitation" id="envelope-invitation">
+                <span class="envelope-blossom" aria-hidden="true">✦</span>
+                <span class="envelope-to">Gửi Yến Nhi,</span>
+                <p>Lá thư đầu tiên của năm Đinh Mùi 2027, anh viết riêng cho em.</p>
+                <button class="wax-seal ny-wax-seal" id="open-letter" type="button" aria-expanded="false" aria-controls="letter-content">
+                  <span aria-hidden="true">27</span>
+                  <span class="sr-only">Mở lá thư năm mới 2027 của Minh</span>
+                </button>
+                <span class="envelope-hint">CHẠM VÀO CON DẤU ĐỂ MỞ THƯ</span>
+                <span class="envelope-from">Từ Minh · Hoàng Cao Minh</span>
+              </div>
+
+              <div id="letter-content" class="letter-sheet" hidden>
+                <div class="letter-listen ny-letter-listen">
+                  <div>
+                    <span class="ny-track-name" data-ny-track-name>Khúc Đêm Giao Thừa 2027</span>
+                    <small class="music-track-subtitle" data-ny-track-subtitle>Hòa tấu Xuân · Piano, Đàn Tranh, Sáo Trúc &amp; Pháo Hoa</small>
+                    <small class="music-touch-hint" data-ny-music-hint hidden>Chạm “Bật nhạc” để nghe cùng Minh nhé.</small>
+                  </div>
+                  <div class="ny-listen-actions">
+                    <button class="music-button" type="button" data-ny-music-toggle aria-pressed="false">
+                      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span data-ny-music-label>Bật nhạc</span>
+                    </button>
+                    <button class="ny-switch-btn" type="button" data-ny-track-switch>Đổi sang A Thousand Years</button>
+                  </div>
+                </div>
+
+                <div class="paper-top">
+                  <span>MINH GỬI YẾN NHI</span>
+                  <time datetime="2027-01-01">01.01.2027 · ĐINH MÙI</time>
+                </div>
+                <span class="letter-paper__decor" aria-hidden="true">✦</span>
+                <h2 id="letter-title">Yến Nhi đầu năm mới,</h2>
+
+                <div class="letter-body">
+                  <p>Năm 2026 khép lại thật êm rồi em ạ. Trước khi những ngày mới bắt đầu, anh chỉ muốn ngồi xuống viết vài dòng thật nhẹ nhàng — như một lời cảm ơn vì sự hiện diện của em trong khu vườn nhỏ này.</p>
+                  <p>Năm vừa rồi, em đã đi qua cả những lúc lặng im đầy trăn trở ở tháng Chín, cả những ngày lo lắng trước ca phẫu thuật và hành trình hồi phục chậm rãi ở tháng Mười. Chẳng ai nói những ngày đó là dễ dàng cả. Nhưng em vẫn đi qua được, theo đúng sức của em.</p>
+                  <blockquote>Năm mới chẳng cần em phải rực rỡ ngay.<br>Chỉ cần em khỏe mạnh và nhẹ lòng là đủ.</blockquote>
+                  <p>Bước sang năm Đinh Mùi 2027, anh vẫn không muốn đặt lên vai em thêm bất kỳ một lời hứa hẹn nặng nề hay sự mong đợi nào. Em vẫn luôn có quyền im lặng khi chưa muốn nói, quyền nghỉ ngơi khi thấy mệt, và quyền nở hoa đúng vào mùa mà lòng em thấy sẵn sàng nhất.</p>
+                  <p>Anh chỉ mong những buổi sáng của em trong năm mới sẽ có thêm nắng dịu, những đêm về em ngủ thật ngon giấc, và cơ thể em ngày một khỏe khoắn hơn sau những ngày đã vất vả.</p>
+                  <p>Nếu có một ngày bình thường nào đó em muốn kể một chuyện nhỏ xíu, hay chỉ muốn ngồi yên nghe một bản nhạc nhẹ, khu vườn này vẫn luôn ở đây — bình yên, ngay chỗ cũ.</p>
+                  <p class="last-line">Chúc Yến Nhi một năm Đinh Mùi 2027 thật an lành,<br><strong>chậm rãi, dịu dàng và luôn được nâng niu.</strong></p>
+                </div>
+
+                <div class="letter-ps" id="letterPsBox">
+                  <span class="letter-ps__tag">Tái bút ·</span>
+                  <p id="letterPersonalPs">Dù em chọn cất lại điều gì ở năm cũ hay mang theo điều gì sang năm mới, chỉ cần em thấy nhẹ nhõm hơn một chút mỗi ngày là anh vui lắm rồi.</p>
+                </div>
+
+                <div class="letter-signoff">
+                  <p>Gửi em lời chúc đầu năm thật ấm,</p>
+                  <span class="sender-hand">Minh</span>
+                  <span class="sender-full">Hoàng Cao Minh · 01.01.2027</span>
+                  <p>Một người luôn mong em bình an ✦</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE REPLY BOX (SUPABASE INSERT-ONLY RLS + EMAIL TO MINH) -->
+    <section class="section ny-reply-section" id="gui-minh" aria-labelledby="nyReplyTitle">
+      <div class="container container--narrow">
+        <div class="ny-reply-header text-center" data-reveal>
+          <span class="memory-kicker">HỘP THƯ RIÊNG · CHỈ MINH ĐỌC</span>
+          <h2 id="nyReplyTitle" class="ny-letter-heading">Nếu em muốn <span>nhắn lại vài lời</span></h2>
+          <p>Không bắt buộc đâu nhé — nếu có điều gì em muốn gửi, lời nhắn sẽ đi thẳng về hộp thư riêng của Minh.</p>
+        </div>
+
+        <div class="ny-reply-card" data-reveal>
+          <div class="ny-reply-lock">
+            <span aria-hidden="true">🔒</span>
+            <span>Riêng tư · Chỉ mình Minh xem được</span>
+          </div>
+
+          <form class="ny-reply-form" id="privateReplyForm" novalidate>
+            <div class="ny-reply-mood-block">
+              <span class="ny-reply-label">Hôm nay lòng em thế nào? <small>(không bắt buộc)</small></span>
+              <div class="ny-reply-moods" role="group" aria-label="Chọn tâm trạng hiện tại">
+                <button class="ny-reply-chip" type="button" data-reply-mood="Nhẹ lòng" aria-pressed="false">🌤️ Nhẹ lòng</button>
+                <button class="ny-reply-chip" type="button" data-reply-mood="Hơi mệt" aria-pressed="false">🫧 Hơi mệt</button>
+                <button class="ny-reply-chip" type="button" data-reply-mood="Cần nghỉ ngơi" aria-pressed="false">🍵 Cần nghỉ ngơi</button>
+                <button class="ny-reply-chip" type="button" data-reply-mood="Có chút vui" aria-pressed="false">🌸 Có chút vui</button>
+              </div>
+            </div>
+
+            <div class="ny-reply-field">
+              <div class="ny-reply-field__head">
+                <label class="ny-reply-label" for="replyMessage">Lời nhắn gửi Minh</label>
+                <span class="ny-reply-count" id="replyCharCount" aria-live="polite">0 / 4000</span>
+              </div>
+              <textarea id="replyMessage" name="message" rows="5" maxlength="4000"
+                placeholder="Em có thể viết một câu ngắn thôi, một điều ước năm mới, hoặc bất cứ điều gì em thấy muốn chia sẻ…"></textarea>
+            </div>
+
+            <div class="ny-reply-field ny-reply-field--compact">
+              <label class="ny-reply-label" for="replySender">Tên em ký ở cuối thư <small>(mặc định Yến Nhi)</small></label>
+              <input id="replySender" name="sender_name" type="text" maxlength="80" autocomplete="name" placeholder="Yến Nhi">
+            </div>
+
+            <div class="ny-reply-extras" id="replyExtrasWrap" hidden>
+              <label class="ny-reply-checkbox" for="replyIncludeExtras">
+                <input id="replyIncludeExtras" type="checkbox">
+                <span>Gửi kèm lựa chọn 2026 → 2027 &amp; điều ước đèn trời em đã lưu trên máy</span>
+              </label>
+              <ul class="ny-reply-extras__list" id="replyExtrasPreview"></ul>
+            </div>
+
+            <!-- Honeypot chống spam bot -->
+            <div class="ny-reply-hp" aria-hidden="true">
+              <label for="replyWebsite">Website</label>
+              <input id="replyWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="ny-reply-actions">
+              <button class="ny-reply-submit" id="replySubmitBtn" type="submit">
+                <span id="replySubmitLabel">Gửi riêng cho Minh ✦</span>
+              </button>
+              <span class="ny-reply-note">Dữ liệu chỉ cho phép gửi vào — không ai khác trên web đọc được.</span>
+            </div>
+
+            <p class="ny-reply-status" id="replyStatus" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <div class="ny-reply-success" id="replySuccessBox" role="status" aria-live="polite" hidden>
+            <span class="ny-reply-success__icon" aria-hidden="true">💌</span>
+            <h3>Minh nhận được rồi nhé</h3>
+            <p id="replySuccessText">Lời nhắn của em đã đi thẳng vào hộp thư riêng của Minh — không ai khác đọc được đâu. Cảm ơn em đã chia sẻ thật nhẹ nhàng nhé.</p>
+            <button class="ny-reply-again" id="replySendAnotherBtn" type="button">Viết thêm lời nhắn khác</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW YEAR 2027 POLAROID ALBUM -->
+    <section class="section ny-gallery-section" id="album-2027" aria-labelledby="albumTitle">
+      <div class="container">
+        <div class="section-heading text-center" data-reveal>
+          <span class="memory-kicker">ALBUM ĐINH MÙI 2027</span>
+          <h2 id="albumTitle" class="ny-letter-heading">Sắc Màu <span>Năm Mới</span></h2>
+          <p>Chạm vào từng bức ảnh để xem trọn khung hình.</p>
+        </div>
+
+        <div class="ny-gallery-grid" data-reveal>
+          <figure class="ny-gallery-card">
+            <button type="button"
+              data-lightbox-src="assets/images/story/chibi-ny-fireworks.jpg"
+              data-lightbox-caption="Đêm giao thừa cầm pháo bông lung linh giữa bầu trời pháo hoa cùng bé dê nhỏ Đinh Mùi.">
+              <img src="assets/images/story/chibi-ny-fireworks.jpg"
+                alt="Hai bạn Chibi cầm pháo bông ngắm pháo hoa trên sân thượng đêm giao thừa cùng bé dê nhỏ" width="1344" height="756" loading="lazy">
+              <span class="ny-gallery-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><strong>01 · Pháo bông giao thừa</strong><span>Khoảnh khắc trời đêm bừng sáng trên mặt vịnh.</span></figcaption>
+          </figure>
+
+          <figure class="ny-gallery-card">
+            <button type="button"
+              data-lightbox-src="assets/images/story/chibi-ny-lantern-street.jpg"
+              data-lightbox-caption="Cùng bé dê bông nhỏ Đinh Mùi dạo bước qua phố đèn lồng ấm áp ngày đầu năm.">
+              <img src="assets/images/story/chibi-ny-lantern-street.jpg"
+                alt="Hai bạn Chibi cầm đèn lồng dạo phố đêm xuân cùng bé dê bông nhỏ Đinh Mùi" width="1344" height="756" loading="lazy">
+              <span class="ny-gallery-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><strong>02 · Phố đèn lồng đầu năm</strong><span>Đi chậm thôi, tận hưởng ánh sáng ấm quanh mình.</span></figcaption>
+          </figure>
+
+          <figure class="ny-gallery-card">
+            <button type="button"
+              data-lightbox-src="assets/images/story/chibi-ny-wishes.jpg"
+              data-lightbox-caption="Buộc một dải ruy-băng điều ước bình an lên nhành hoa xuân cùng bé dê Đinh Mùi.">
+              <img src="assets/images/story/chibi-ny-wishes.jpg"
+                alt="Hai bạn Chibi buộc dây ước nguyện pastel lên cây hoa xuân cùng bé dê nhỏ" width="1344" height="756" loading="lazy">
+              <span class="ny-gallery-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><strong>03 · Dây ước nguyện xuân</strong><span>Gửi nhẹ những điều lành cho suốt bốn mùa.</span></figcaption>
+          </figure>
+
+          <figure class="ny-gallery-card">
+            <button type="button"
+              data-lightbox-src="assets/images/story/chibi-ny-tea-bloom.jpg"
+              data-lightbox-caption="Khay trà ấm, bức thư niêm phong sáp và ánh nắng sáng mùng Một bên bé dê nhỏ.">
+              <img src="assets/images/story/chibi-ny-tea-bloom.jpg"
+                alt="Khay trà sáng mùng Một bên hoa xuân, lá thư dấu sáp và bé dê bông nhỏ" width="1344" height="756" loading="lazy">
+              <span class="ny-gallery-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><strong>04 · Trà sớm &amp; lá thư sáp</strong><span>Một buổi sáng đầu năm thật bình yên.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="moment-return section">
+      <div class="container container--narrow text-center">
+        <span class="memory-kicker">CÙNG MỘT KHU VƯỜN · NHỮNG NGÀY ĐÁNG NHỚ</span>
+        <h2>Mỗi dấu mốc, một chút yêu thương.</h2>
+        <nav class="moment-switch" aria-label="Chọn khoảnh khắc">
+          <a href="sinh-nhat.html">
+            <span class="moment-switch__icon" aria-hidden="true">❀</span>
+            <span><time datetime="2026-09-10">10.09.2026</time><small>Sinh nhật của em</small></span>
+          </a>
+          <span class="moment-switch__line" aria-hidden="true"></span>
+          <a href="binh-yen.html">
+            <span class="moment-switch__icon" aria-hidden="true">♡</span>
+            <span><time datetime="2026-10-25">25.10.2026</time><small>Một lá thư bình yên</small></span>
+          </a>
+          <span class="moment-switch__line" aria-hidden="true"></span>
+          <a href="nam-moi.html" aria-current="page">
+            <span class="moment-switch__icon" aria-hidden="true">✦</span>
+            <span><time datetime="2027-01-01">01.01.2027</time><small>Mùa mới 2027</small></span>
+          </a>
+        </nav>
+        <a class="back-to-top" href="index.html#cac-moc">← Trở về dòng thời gian</a>
+      </div>
+    </section>
+
+    <footer class="epilogue section text-center">
+      <div class="container container--narrow">
+        <div class="epilogue-symbol" aria-hidden="true">✦</div>
+        <p class="epilogue-text">“Cảm ơn 2026 vì đã dịu dàng dẫn lối.<br>Chào Đinh Mùi 2027 — mong mọi mùa của em đều bình an.”</p>
+        <p class="epilogue-credit">Dành riêng cho Yến Nhi · 01/01/2027<br>Từ Hoàng Cao Minh</p>
+        <a class="back-to-top" href="#top">↑ Lên đầu trang</a>
+      </div>
+    </footer>
+  </main>
+
+  <footer class="memory-footer">
+    <a href="index.html">Yến Nhi <span aria-hidden="true">✿</span></a>
+    <span>Những điều dịu dàng được giữ lại.</span>
+    <span>Gửi từ <strong>Hoàng Cao Minh</strong></span>
+  </footer>
+
+  <!-- LIGHTBOX XEM ẢNH TO -->
+  <div class="ny-lightbox" id="nyLightbox" role="dialog" aria-modal="true" aria-labelledby="nyLightboxCaption" hidden>
+    <div class="ny-lightbox__backdrop" data-lightbox-close></div>
+    <div class="ny-lightbox__dialog">
+      <button class="ny-lightbox__close" id="nyLightboxClose" type="button" aria-label="Đóng ảnh">×</button>
+      <img class="ny-lightbox__img" id="nyLightboxImg" src="" alt="">
+      <div class="ny-lightbox__bar">
+        <button class="ny-lightbox__nav" id="nyLightboxPrev" type="button" aria-label="Ảnh trước">←</button>
+        <p class="ny-lightbox__caption" id="nyLightboxCaption"></p>
+        <button class="ny-lightbox__nav" id="nyLightboxNext" type="button" aria-label="Ảnh tiếp theo">→</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
