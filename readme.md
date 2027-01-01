@@ -17,6 +17,7 @@
   - **Thước phim Giao Thừa 00:00 (60 giây · 5 cảnh):** Biển đèn trời lụa vàng hồng nhiều tầng (kèm điều ước riêng của em), đếm ngược `3 · 2 · 1 · 00:00`, màn **pháo hoa chùm** 7 kiểu (*Pháo chùm*, *Vương miện kim tuyến*, *Cây cọ*, *Trái tim đôi*, *Liễu vàng*, *Đóa hoa đôi*, *Hoa cúc*) vệt sáng dài phản chiếu mặt hồ và bình minh đầu năm; tự chạy khi cuộn tới, có thanh tua, chuyển cảnh và chạm trời để tự bắn pháo / thả đèn.
   - **Nhạc Xuân Việt (Web Audio API · Đàn Tranh & Hộp nhạc Tết):** Giai điệu ngũ cung xuân Việt Nam làm nhạc nền mặc định, có nút chuyển mượt sang *A Thousand Years (Piano & Cello)* ngay trên thanh điều khiển và đầu lá thư.
   - **Lá thư đầu năm niêm phong sáp `27` kèm Polaroid & Album Sắc Màu Năm Mới (Lightbox phóng to ảnh):** Trình bày kiểu thư viết tay (`Mali` + `Dancing Script`).
+  - **Hộp thư riêng (`#gui-minh` → Supabase RLS + Email `minhtda9a@gmail.com`):** Cho phép Yến Nhi gửi lời nhắn riêng tư (có thể tùy chọn đính kèm lựa chọn 2026 → 2027 và điều ước đèn trời). Dữ liệu dùng **Supabase Postgres RLS** (`anon` chỉ được `INSERT`, cấm đọc), trang đọc riêng `hop-thu-minh.html` (khóa bằng Supabase Auth chỉ cho `minhtda9a@gmail.com`, `noindex`), và **Edge Function `notify-minh`** gửi email thông báo tự động qua Resend. Xem hướng dẫn bật 5 phút tại [`supabase/SETUP.md`](supabase/SETUP.md).
 
 ---
 

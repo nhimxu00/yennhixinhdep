@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f1226">
+  <title>Hộp thư riêng của Minh · Khu Vườn Nhỏ 2027</title>
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Comfortaa:wght@600;700&family=Dancing+Script:wght@600;700&family=Mali:wght@400;500&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/inbox.css">
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/minh-inbox.js" defer></script>
+</head>
+<body class="inbox-page">
+  <header class="inbox-nav">
+    <a class="inbox-nav__back" href="nam-moi.html">← Về trang 01.01.2027</a>
+    <span class="inbox-nav__title">🔒 Hộp thư riêng của Minh</span>
+  </header>
+
+  <main class="inbox-main">
+    <section class="inbox-setup-banner" id="inboxSetupNotice" role="note" hidden>
+      <strong>Chưa kết nối Supabase.</strong>
+      <span>
+        Bạn hãy điền Project URL và <code>anon</code> public key vào <code>js/supabase-config.js</code> theo hướng dẫn trong
+        <code>supabase/SETUP.md</code> để kích hoạt đăng nhập và đọc thư thực tế.
+      </span>
+    </section>
+
+    <!-- Màn hình đăng nhập (Supabase Auth + RLS chỉ cho phép minhtda9a@gmail.com) -->
+    <section class="inbox-auth" id="inboxAuthView" aria-labelledby="inboxAuthTitle">
+      <div class="inbox-card inbox-card--auth">
+        <span class="inbox-kicker">CHỈ DÀNH CHO HOÀNG CAO MINH</span>
+        <h1 id="inboxAuthTitle">Mở hộp thư riêng</h1>
+        <p class="inbox-subtitle">
+          Dữ liệu được khóa bằng Supabase Auth &amp; Postgres RLS — chỉ tài khoản
+          <strong>minhtda9a@gmail.com</strong> mới có thể đọc lời nhắn.
+        </p>
+
+        <form class="inbox-form" id="inboxLoginForm" novalidate>
+          <div class="inbox-field">
+            <label for="inboxEmail">Email đăng nhập</label>
+            <input id="inboxEmail" name="email" type="email" value="minhtda9a@gmail.com" autocomplete="email" required>
+          </div>
+          <div class="inbox-field">
+            <label for="inboxPassword">Mật khẩu</label>
+            <input id="inboxPassword" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu Supabase Auth">
+          </div>
+
+          <button class="inbox-btn inbox-btn--primary" id="inboxLoginBtn" type="submit">
+            Đăng nhập xem thư
+          </button>
+          <button class="inbox-btn inbox-btn--ghost" id="inboxMagicLinkBtn" type="button">
+            Gửi Magic Link về minhtda9a@gmail.com
+          </button>
+        </form>
+
+        <p class="inbox-status" id="inboxAuthStatus" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- Màn hình đọc thư sau khi xác thực -->
+    <section class="inbox-dashboard" id="inboxMainView" aria-labelledby="inboxHeading" hidden>
+      <div class="inbox-head">
+        <div>
+          <span class="inbox-kicker">ĐÃ XÁC THỰC · RIÊNG TƯ</span>
+          <h1 id="inboxHeading">Lời nhắn từ Yến Nhi</h1>
+          <p class="inbox-signed-in">Đang đăng nhập: <strong id="inboxUserEmail">minhtda9a@gmail.com</strong></p>
+        </div>
+
+        <div class="inbox-head-actions">
+          <button class="inbox-btn inbox-btn--ghost inbox-btn--sm" id="inboxRefreshBtn" type="button">↻ Làm mới</button>
+          <button class="inbox-btn inbox-btn--danger-ghost inbox-btn--sm" id="inboxLogoutBtn" type="button">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="inbox-toolbar">
+        <div class="inbox-stats" aria-live="polite">
+          <span>Tổng cộng: <strong id="inboxTotalCount">0</strong></span>
+          <span>Chưa đọc: <strong id="inboxUnreadCount">0</strong></span>
+        </div>
+
+        <div class="inbox-filters" role="group" aria-label="Lọc lời nhắn">
+          <button class="inbox-filter" type="button" data-inbox-filter="all" aria-pressed="true">Tất cả</button>
+          <button class="inbox-filter" type="button" data-inbox-filter="unread" aria-pressed="false">Chưa đọc</button>
+        </div>
+      </div>
+
+      <p class="inbox-status" id="inboxDataStatus" role="status" aria-live="polite" hidden></p>
+
+      <div class="inbox-empty" id="inboxEmpty" hidden>
+        <span aria-hidden="true">🌙</span>
+        <h2 id="inboxEmptyTitle">Chưa có lời nhắn nào ở đây</h2>
+        <p id="inboxEmptyDesc">Khi Yến Nhi gửi lời nhắn từ trang năm mới, thư sẽ hiện ngay ở đây và gửi thông báo về Gmail của bạn.</p>
+      </div>
+
+      <div class="inbox-list" id="inboxList"></div>
+    </section>
+  </main>
+
+  <footer class="inbox-footer">
+    <span>Khu Vườn Nhỏ 2027 · Chế độ bảo mật riêng tư (<code>noindex</code> + Supabase RLS)</span>
+  </footer>
+</body>
+</html>

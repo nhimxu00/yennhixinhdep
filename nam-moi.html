@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="css/new-year.css">
   <script src="js/moments.js" defer></script>
   <script src="js/new-year.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/private-inbox.js" defer></script>
 </head>
 <body class="new-year-page">
   <a class="memory-skip" href="#mo-dau-2027">Đến câu chuyện năm mới</a>
@@ -684,6 +686,80 @@
                 </div>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE REPLY BOX (SUPABASE INSERT-ONLY RLS + EMAIL TO MINH) -->
+    <section class="section ny-reply-section" id="gui-minh" aria-labelledby="nyReplyTitle">
+      <div class="container container--narrow">
+        <div class="ny-reply-header text-center" data-reveal>
+          <span class="memory-kicker">HỘP THƯ RIÊNG · CHỈ MINH ĐỌC</span>
+          <h2 id="nyReplyTitle" class="ny-letter-heading">Nếu em muốn <span>nhắn lại vài lời</span></h2>
+          <p>Không bắt buộc đâu nhé — nếu có điều gì em muốn gửi, lời nhắn sẽ đi thẳng về hộp thư riêng của Minh.</p>
+        </div>
+
+        <div class="ny-reply-card" data-reveal>
+          <div class="ny-reply-lock">
+            <span aria-hidden="true">🔒</span>
+            <span>Riêng tư · Chỉ mình Minh xem được</span>
+          </div>
+
+          <form class="ny-reply-form" id="privateReplyForm" novalidate>
+            <div class="ny-reply-mood-block">
+              <span class="ny-reply-label">Hôm nay lòng em thế nào? <small>(không bắt buộc)</small></span>
+              <div class="ny-reply-moods" role="group" aria-label="Chọn tâm trạng hiện tại">
+                <button class="ny-reply-chip" type="button" data-reply-mood="Nhẹ lòng" aria-pressed="false">🌤️ Nhẹ lòng</button>
+                <button class="ny-reply-chip" type="button" data-reply-mood="Hơi mệt" aria-pressed="false">🫧 Hơi mệt</button>
+                <button class="ny-reply-chip" type="button" data-reply-mood="Cần nghỉ ngơi" aria-pressed="false">🍵 Cần nghỉ ngơi</button>
+                <button class="ny-reply-chip" type="button" data-reply-mood="Có chút vui" aria-pressed="false">🌸 Có chút vui</button>
+              </div>
+            </div>
+
+            <div class="ny-reply-field">
+              <div class="ny-reply-field__head">
+                <label class="ny-reply-label" for="replyMessage">Lời nhắn gửi Minh</label>
+                <span class="ny-reply-count" id="replyCharCount" aria-live="polite">0 / 4000</span>
+              </div>
+              <textarea id="replyMessage" name="message" rows="5" maxlength="4000"
+                placeholder="Em có thể viết một câu ngắn thôi, một điều ước năm mới, hoặc bất cứ điều gì em thấy muốn chia sẻ…"></textarea>
+            </div>
+
+            <div class="ny-reply-field ny-reply-field--compact">
+              <label class="ny-reply-label" for="replySender">Tên em ký ở cuối thư <small>(mặc định Yến Nhi)</small></label>
+              <input id="replySender" name="sender_name" type="text" maxlength="80" autocomplete="name" placeholder="Yến Nhi">
+            </div>
+
+            <div class="ny-reply-extras" id="replyExtrasWrap" hidden>
+              <label class="ny-reply-checkbox" for="replyIncludeExtras">
+                <input id="replyIncludeExtras" type="checkbox">
+                <span>Gửi kèm lựa chọn 2026 → 2027 &amp; điều ước đèn trời em đã lưu trên máy</span>
+              </label>
+              <ul class="ny-reply-extras__list" id="replyExtrasPreview"></ul>
+            </div>
+
+            <!-- Honeypot chống spam bot -->
+            <div class="ny-reply-hp" aria-hidden="true">
+              <label for="replyWebsite">Website</label>
+              <input id="replyWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="ny-reply-actions">
+              <button class="ny-reply-submit" id="replySubmitBtn" type="submit">
+                <span id="replySubmitLabel">Gửi riêng cho Minh ✦</span>
+              </button>
+              <span class="ny-reply-note">Dữ liệu chỉ cho phép gửi vào — không ai khác trên web đọc được.</span>
+            </div>
+
+            <p class="ny-reply-status" id="replyStatus" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <div class="ny-reply-success" id="replySuccessBox" role="status" aria-live="polite" hidden>
+            <span class="ny-reply-success__icon" aria-hidden="true">💌</span>
+            <h3>Minh nhận được rồi nhé</h3>
+            <p id="replySuccessText">Lời nhắn của em đã đi thẳng vào hộp thư riêng của Minh — không ai khác đọc được đâu. Cảm ơn em đã chia sẻ thật nhẹ nhàng nhé.</p>
+            <button class="ny-reply-again" id="replySendAnotherBtn" type="button">Viết thêm lời nhắn khác</button>
           </div>
         </div>
       </div>

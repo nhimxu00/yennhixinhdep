@@ -1508,6 +1508,7 @@
       else if (carryMeta) letterPersonalPs.textContent = `${carryMeta.ps} Khu vườn nhỏ luôn mong em bước qua năm 2027 thật êm đềm.`;
       else letterPersonalPs.textContent = 'Dù em chọn cất lại điều gì ở năm cũ hay mang theo điều gì sang năm mới, chỉ cần em thấy nhẹ nhõm hơn một chút mỗi ngày là anh vui lắm rồi.';
     }
+    window.dispatchEvent(new CustomEvent('ny:state-changed'));
   };
 
   choiceChips.forEach((chip) => {
@@ -1643,6 +1644,7 @@
       li.appendChild(deleteBtn);
       savedWishesList.appendChild(li);
     });
+    window.dispatchEvent(new CustomEvent('ny:state-changed'));
   };
 
   customWishForm?.addEventListener('submit', (event) => {
@@ -1793,5 +1795,10 @@
     if (event.key === 'Escape') closeLightbox();
     else if (event.key === 'ArrowLeft') showSlide(activeSlideIdx - 1);
     else if (event.key === 'ArrowRight') showSlide(activeSlideIdx + 1);
+  });
+
+  window.addEventListener('ny:reply-sent', () => {
+    launchSalvo(2);
+    playLanternChime(3);
   });
 })();
