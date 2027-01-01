@@ -18,14 +18,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-warm); out
 .memory-footer { position: relative; z-index: 2; background: var(--night-900); color: #c6bed4; border-top: 1px solid #ffffff0d; padding: 26px 5%; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 10px; }
 .memory-footer > a { text-decoration: none; font: 600 19px var(--font-cute); color: var(--blush-pink); }
 .memory-footer strong { font-weight: 500; color: var(--peach-warm); }
-.moment-switch { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 580px; margin: 40px auto 0; }
-.moment-switch > a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #c8bfd9; padding: 14px 18px; border: 1px solid #ffffff14; border-radius: 16px; text-align: left; transition: var(--transition); }
+.moment-switch { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 860px; margin: 40px auto 0; }
+.moment-switch > a { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; text-decoration: none; color: #c8bfd9; padding: 14px 16px; border: 1px solid #ffffff14; border-radius: 16px; text-align: left; transition: var(--transition); }
 .moment-switch > a:hover { border-color: var(--blush-pink); transform: translateY(-3px); }
 .moment-switch > a[aria-current] { color: var(--blush-pink); border-color: #ffb5c555; background: #f77f9812; }
 .moment-switch time { display: block; font: 600 13px var(--font-cute); white-space: nowrap; }
 .moment-switch small { display: block; font-size: 10px; margin-top: 6px; }
-.moment-switch__icon { font-size: 25px; color: var(--blush-pink); }
-.moment-switch__line { width: 32px; height: 1px; background: #ffb5c54d; }
+.moment-switch__icon { font-size: 23px; color: var(--blush-pink); flex-shrink: 0; }
+.moment-switch__line { width: 20px; height: 1px; background: #ffb5c54d; flex-shrink: 0; }
 .moment-hero { min-height: 820px; padding: 145px 24px 105px; }
 .moment-hero .hero__content { max-width: 850px; }
 .moment-hero .hero__title { font-size: clamp(45px, 6vw, 76px); line-height: 1.25; }
@@ -48,7 +48,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-warm); out
 .timeline-intro h1 { font: 700 clamp(34px, 4.2vw, 57px)/1.35 var(--font-cute); letter-spacing: -1.5px; margin: 0 0 22px; }
 .timeline-intro h1 > span { background: linear-gradient(110deg, #fff3f3, var(--blush-pink) 70%, var(--gold-warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .timeline-intro > p:not(.timeline-intro__pretitle) { font-size: 13px; line-height: 2; color: #dfd6e7b3; }
-.timeline-scroll { display: inline-flex; align-items: center; gap: 15px; color: var(--peach-warm); font-size: 10px; text-decoration: none; margin-top: 16px; }
+.timeline-hero-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 22px; }
+.timeline-jump-new { display: inline-flex; align-items: center; gap: 9px; padding: 11px 22px; border-radius: var(--radius-pill); background: linear-gradient(135deg, rgba(246, 200, 103, .18), rgba(247, 127, 152, .22)); border: 1px solid rgba(246, 200, 103, .48); color: #fff3dc; font: 600 12px var(--font-cute); text-decoration: none; backdrop-filter: blur(12px); box-shadow: 0 10px 26px rgba(246, 200, 103, .16); transition: var(--transition); }
+.timeline-jump-new:hover { transform: translateY(-2px); border-color: var(--gold-warm); background: linear-gradient(135deg, rgba(246, 200, 103, .28), rgba(247, 127, 152, .32)); }
+.timeline-scroll { display: inline-flex; align-items: center; gap: 15px; color: var(--peach-warm); font-size: 10px; text-decoration: none; margin-top: 4px; }
 .timeline-scroll span { display: grid; place-items: center; border: 1px solid var(--moment-border); width: 30px; height: 30px; border-radius: 50%; }
 .memory-timeline { position: relative; z-index: 2; max-width: 1060px; margin: auto; padding: 15px 35px 60px; scroll-margin-top: 25px; }
 .memory-year { display: flex; align-items: center; gap: 25px; justify-content: center; max-width: 300px; margin: auto; }
@@ -82,6 +85,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-warm); out
 .milestone--letter .milestone-card { background: linear-gradient(130deg, #28253d, #1c2131); }
 .milestone--letter .milestone-date { color: var(--lavender); }
 .milestone--letter .milestone-node { border-color: #b8a7ea80; color: var(--lavender); background: #242035; }
+.memory-year--2027 { margin-top: 24px; margin-bottom: 34px; scroll-margin-top: 30px; }
+.memory-year--2027 > span { background: linear-gradient(90deg, transparent, #f6c86788); }
+.milestone-list--2027::before { background: linear-gradient(180deg, #f6c86700, #f6c86780 18%, #f77f9880 82%, #f77f9800); }
+.milestone--new-year .milestone-card { background: linear-gradient(130deg, #2b2439, #1d1b30); border-color: rgba(246, 200, 103, .38); }
+.milestone--new-year .milestone-date { color: var(--gold-warm); }
+.milestone--new-year .milestone-node { border-color: rgba(246, 200, 103, .75); color: var(--gold-warm); background: #2a2130; box-shadow: 0 0 24px rgba(246, 200, 103, .22); }
+.milestone--new-year .milestone-card__action { color: var(--gold-warm); }
+.milestone--new-year .milestone-link:hover .milestone-card { border-color: rgba(246, 200, 103, .85); box-shadow: 0 16px 50px rgba(246, 200, 103, .16); }
+.milestone--new-year .milestone-link:hover .milestone-node { box-shadow: 0 0 24px rgba(246, 200, 103, .55); background: #3e2e36; }
 .timeline-ending { text-align: center; padding: 0 20px 15px; }
 .timeline-ending > span:first-child { font-size: 25px; color: var(--gold-warm); }
 .timeline-ending p { font: 500 16px/1.9 var(--font-display); color: #c7bbd3; margin: 20px 0; }
@@ -98,6 +110,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-warm); out
   .milestone-card__body { padding: 25px 20px; }
   .milestone-card h3 { font-size: 21px; }
   .memory-timeline { padding-left: 22px; padding-right: 22px; }
+}
+@media (max-width: 760px) {
+  .moment-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; }
+  .moment-switch__line { display: none; }
+  .moment-switch > a { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 12px; }
+  .moment-switch time { font-size: 11px; }
+  .moment-switch small { font-size: 9px; margin-top: 3px; }
 }
 @media (max-width: 560px) {
   .memory-nav { padding: 23px 22px; gap: 12px; }
@@ -141,12 +160,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-warm); out
   .moment-hero .hero__desc { font-size: 14px; }
   .moment-hero .hero__badge { font-size: 9px; gap: 5px; padding: 8px 12px; }
   .hero-personal-note { font-size: 10px; }
-  .moment-switch { gap: 10px; margin-top: 35px; }
-  .moment-switch > a { padding: 11px 12px; gap: 8px; border-radius: 13px; }
-  .moment-switch time { font-size: 10px; }
-  .moment-switch small { font-size: 8px; }
+  .moment-switch { grid-template-columns: 1fr; gap: 9px; max-width: 320px; margin-top: 30px; }
+  .moment-switch > a { flex-direction: row; align-items: center; padding: 11px 14px; gap: 12px; border-radius: 13px; }
+  .moment-switch time { font-size: 11.5px; }
+  .moment-switch small { font-size: 9.5px; margin-top: 2px; }
   .moment-switch__icon { font-size: 20px; }
-  .moment-switch__line { width: 10px; }
+  .moment-switch__line { display: none; }
+  .timeline-jump-new { font-size: 11px; padding: 10px 18px; }
   .birthday-page .moment-back { top: 65px; font-size: 10px; left: 16px; }
 }
 @media (max-width: 360px) {
@@ -156,8 +176,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-warm); out
   .milestone-card__body { padding: 21px 17px; }
   .milestone-card h3 { font-size: 22px; }
   .moment-hero .hero__title { font-size: 35px; }
-  .moment-switch { gap: 7px; }
-  .moment-switch > a { padding: 10px; gap: 6px; }
+  .moment-switch { max-width: 100%; gap: 8px; }
+  .moment-switch > a { padding: 10px 12px; gap: 10px; }
   .moment-switch__line { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
