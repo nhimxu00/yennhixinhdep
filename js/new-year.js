@@ -143,25 +143,314 @@
     playChordChime(scale[stepIdx % scale.length], 0.09, 0.065, 1.25);
   };
   const playFireworkSparkle = () => playChordChime([880.0, 1174.66, 1318.51, 1479.98], 0.06, 0.042, 0.9);
-  const playCountdownBell = (isMidnight = false) => {
-    try {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime + 0.01;
-      if (isMidnight) {
-        [587.33, 739.99, 880.0, 1174.66, 1479.98].forEach((f, i) => playSpringBell(f, now + i * 0.075, 1.8, 0.06));
-      } else {
-        playSpringBell(987.77, now, 0.55, 0.055);
-      }
-    } catch (_) {}
-  };
   const playSeasonChime = (idx = 0) => {
     const notes = [587.33, 659.25, 739.99, 880.0];
     const root = notes[idx % notes.length];
     playChordChime([root, root * 1.25], 0.08, 0.06, 1.0);
   };
 
-  // --- 2. Dual Audio Engine: Nhạc Xuân Việt (default) ⇄ A Thousand Years ---
+  // --- 1b. Realistic Stereo-Panned Fireworks SFX Engine (with Limiter) ---
+  const sfxToggles = [...document.querySelectorAll('[data-ny-sfx-toggle]')];
+  const sfxLabels = [...document.querySelectorAll('[data-ny-sfx-label]')];
+  const nyAudioStats = { launches: 0, bursts: 0, miniBursts: 0, bells: 0 };
+  window.__nyAudioStats = nyAudioStats;
+
+  const FireworksSFX = (() => {
+    let enabled = true;
+    let sfxMaster = null;
+    let compressor = null;
+    let whiteBuf = null;
+    let brownBuf = null;
+    let lastLaunchMs = 0;
+    let lastBurstMs = 0;
+
+    const ensureGraph = () => {
+      const ctx = getAudioCtx();
+      if (!ctx) return null;
+      if (!sfxMaster || sfxMaster.context !== ctx) {
+        compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+        compressor.knee.setValueAtTime(16, ctx.currentTime);
+        compressor.ratio.setValueAtTime(6, ctx.currentTime);
+        compressor.attack.setValueAtTime(0.004, ctx.currentTime);
+        compressor.release.setValueAtTime(0.16, ctx.currentTime);
+
+        sfxMaster = ctx.createGain();
+        sfxMaster.gain.setValueAtTime(0.88, ctx.currentTime);
+        sfxMaster.connect(compressor);
+        compressor.connect(ctx.destination);
+      }
+      if (!whiteBuf || whiteBuf.sampleRate !== ctx.sampleRate) {
+        const len = Math.floor(ctx.sampleRate * 2.5);
+        whiteBuf = ctx.createBuffer(2, len, ctx.sampleRate);
+        brownBuf = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const wData = whiteBuf.getChannelData(ch);
+          const bData = brownBuf.getChannelData(ch);
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            wData[i] = w;
+            last = (last + 0.032 * w) / 1.032;
+            bData[i] = Math.max(-1, Math.min(1, last * 3.1));
+          }
+        }
+      }
+      return ctx;
+    };
+
+    const connectPanned = (ctx, node, xNorm = 0.5) => {
+      const clamped = Math.max(-0.8, Math.min(0.8, (xNorm - 0.5) * 1.6));
+      if (typeof ctx.createStereoPanner === 'function') {
+        const panner = ctx.createStereoPanner();
+        panner.pan.setValueAtTime(clamped, ctx.currentTime);
+        node.connect(panner);
+        panner.connect(sfxMaster);
+      } else {
+        node.connect(sfxMaster);
+      }
+    };
+
+    const updateUI = () => {
+      sfxToggles.forEach((btn) => btn.setAttribute('aria-pressed', String(enabled)));
+      sfxLabels.forEach((el) => { el.textContent = enabled ? 'Tiếng pháo' : 'Tắt tiếng pháo'; });
+    };
+
+    const canPlay = (force = false) => {
+      if (!enabled || document.hidden) return false;
+      if (force) return true;
+      return Boolean(sharedCtx && sharedCtx.state === 'running');
+    };
+
+    return {
+      isEnabled: () => enabled,
+      toggle() {
+        enabled = !enabled;
+        updateUI();
+        if (enabled) {
+          ensureGraph();
+          this.playMiniBurst(0.5, true);
+          announce('Đã bật tiếng pháo hoa.');
+        } else {
+          announce('Đã tắt tiếng pháo hoa.');
+        }
+      },
+      prime() {
+        if (enabled) ensureGraph();
+      },
+      updateUI,
+      playLaunch(xNorm = 0.5) {
+        if (!canPlay()) return;
+        const nowMs = performance.now();
+        if (nowMs - lastLaunchMs < 130) return;
+        lastLaunchMs = nowMs;
+        try {
+          const ctx = ensureGraph();
+          if (!ctx || !whiteBuf) return;
+          nyAudioStats.launches += 1;
+          const now = ctx.currentTime;
+
+          // Rising whoosh noise
+          const noise = ctx.createBufferSource();
+          noise.buffer = whiteBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.setValueAtTime(2.6, now);
+          bp.frequency.setValueAtTime(560, now);
+          bp.frequency.exponentialRampToValueAtTime(2350, now + 0.34);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.065, now + 0.08);
+          ng.gain.exponentialRampToValueAtTime(0.0008, now + 0.39);
+          noise.connect(bp);
+          bp.connect(ng);
+          connectPanned(ctx, ng, xNorm);
+          noise.start(now, Math.random() * 1.2, 0.42);
+
+          // Delicate rocket whistle sweep
+          const osc = ctx.createOscillator();
+          const wg = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1320 + Math.random() * 240, now);
+          osc.frequency.exponentialRampToValueAtTime(2280 + Math.random() * 220, now + 0.22);
+          osc.frequency.exponentialRampToValueAtTime(1680, now + 0.36);
+          wg.gain.setValueAtTime(0.0001, now);
+          wg.gain.linearRampToValueAtTime(0.024, now + 0.045);
+          wg.gain.exponentialRampToValueAtTime(0.0006, now + 0.36);
+          osc.connect(wg);
+          connectPanned(ctx, wg, xNorm);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } catch (_) {}
+      },
+      playBurst(xNorm = 0.5, style = 'cluster', isFinale = false) {
+        if (!canPlay()) return;
+        const nowMs = performance.now();
+        if (!isFinale && nowMs - lastBurstMs < 85) return;
+        lastBurstMs = nowMs;
+        try {
+          const ctx = ensureGraph();
+          if (!ctx || !whiteBuf || !brownBuf) return;
+          nyAudioStats.bursts += 1;
+          const now = ctx.currentTime;
+          const heavy = ['cluster', 'brocade-crown', 'willow'].includes(style) || isFinale;
+          const boomScale = heavy ? 1.0 : 0.78;
+          const decay = heavy ? 1.18 : 0.78;
+
+          // 1. Sub-bass chest thump
+          const sub = ctx.createOscillator();
+          const subG = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(heavy ? 136 : 122, now);
+          sub.frequency.exponentialRampToValueAtTime(34, now + 0.34);
+          subG.gain.setValueAtTime(0.0001, now);
+          subG.gain.linearRampToValueAtTime(0.42 * boomScale, now + 0.008);
+          subG.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          sub.connect(subG);
+          connectPanned(ctx, subG, xNorm);
+          sub.start(now);
+          sub.stop(now + 0.4);
+
+          // 2. Explosive low-pass brown noise boom
+          const boom = ctx.createBufferSource();
+          boom.buffer = brownBuf;
+          const blp = ctx.createBiquadFilter();
+          blp.type = 'lowpass';
+          blp.frequency.setValueAtTime(heavy ? 1480 : 1220, now);
+          blp.frequency.exponentialRampToValueAtTime(135, now + decay);
+          const bg = ctx.createGain();
+          bg.gain.setValueAtTime(0.0001, now);
+          bg.gain.linearRampToValueAtTime(0.55 * boomScale, now + 0.012);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + decay);
+          boom.connect(blp);
+          blp.connect(bg);
+          connectPanned(ctx, bg, xNorm);
+          boom.start(now, Math.random() * 0.9, decay + 0.05);
+
+          // 3. Distant lake-echo rolling rumble
+          const echo = ctx.createBufferSource();
+          echo.buffer = brownBuf;
+          const elp = ctx.createBiquadFilter();
+          elp.type = 'lowpass';
+          elp.frequency.setValueAtTime(320, now + 0.14);
+          elp.frequency.exponentialRampToValueAtTime(95, now + decay + 0.65);
+          const eg = ctx.createGain();
+          eg.gain.setValueAtTime(0.0001, now + 0.14);
+          eg.gain.linearRampToValueAtTime(0.18 * boomScale, now + 0.24);
+          eg.gain.exponentialRampToValueAtTime(0.0008, now + decay + 0.65);
+          echo.connect(elp);
+          elp.connect(eg);
+          connectPanned(ctx, eg, 0.5 + (xNorm - 0.5) * 0.4);
+          echo.start(now + 0.14, Math.random() * 0.7, decay + 0.55);
+
+          // 4. Sparkling starburst crackle & golden glitter sizzle
+          const crackleCount = heavy ? 12 : 7;
+          for (let i = 0; i < crackleCount; i++) {
+            const offset = 0.09 + Math.random() * (heavy ? 0.62 : 0.42);
+            const crack = ctx.createBufferSource();
+            crack.buffer = whiteBuf;
+            const hp = ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.Q.setValueAtTime(1.8 + Math.random() * 1.4, now + offset);
+            hp.frequency.setValueAtTime(2400 + Math.random() * 4400, now + offset);
+            const cg = ctx.createGain();
+            cg.gain.setValueAtTime(0.0001, now + offset);
+            cg.gain.linearRampToValueAtTime(0.075 + Math.random() * 0.055, now + offset + 0.004);
+            cg.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.045 + Math.random() * 0.04);
+            crack.connect(hp);
+            hp.connect(cg);
+            connectPanned(ctx, cg, Math.max(0.05, Math.min(0.95, xNorm + (Math.random() - 0.5) * 0.35)));
+            crack.start(now + offset, Math.random() * 1.8, 0.1);
+          }
+
+          // 5. Soft magical shimmer chord on heart / double-ring blooms
+          if (style === 'heart' || style === 'double-ring') {
+            [880.0, 1174.66, 1479.98].forEach((f, idx) => playSpringBell(f, now + 0.05 + idx * 0.05, 0.9, 0.02));
+          }
+        } catch (_) {}
+      },
+      playMiniBurst(xNorm = 0.5, force = false) {
+        if (!canPlay(force)) return;
+        try {
+          const ctx = ensureGraph();
+          if (!ctx || !whiteBuf) return;
+          nyAudioStats.miniBursts += 1;
+          const now = ctx.currentTime;
+          const src = ctx.createBufferSource();
+          src.buffer = whiteBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.setValueAtTime(1.2, now);
+          bp.frequency.setValueAtTime(1850 + Math.random() * 950, now);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
+          src.connect(bp);
+          bp.connect(g);
+          connectPanned(ctx, g, xNorm);
+          src.start(now, Math.random() * 1.6, 0.16);
+        } catch (_) {}
+      },
+      playLanternLift(xNorm = 0.5) {
+        if (!canPlay()) return;
+        try {
+          const ctx = ensureGraph();
+          if (!ctx || !whiteBuf) return;
+          const now = ctx.currentTime;
+          const src = ctx.createBufferSource();
+          src.buffer = whiteBuf;
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(420, now);
+          lp.frequency.exponentialRampToValueAtTime(980, now + 0.35);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.032, now + 0.14);
+          g.gain.exponentialRampToValueAtTime(0.0006, now + 0.55);
+          src.connect(lp);
+          lp.connect(g);
+          connectPanned(ctx, g, xNorm);
+          src.start(now, Math.random() * 1.1, 0.6);
+        } catch (_) {}
+      },
+      playBell(isMidnight = false) {
+        if (!canPlay()) return;
+        try {
+          const ctx = ensureGraph();
+          if (!ctx) return;
+          nyAudioStats.bells += 1;
+          const now = ctx.currentTime + 0.01;
+          const freqs = isMidnight ? [293.66, 440.0, 587.33, 739.99, 880.0] : [587.33];
+          freqs.forEach((baseFreq, i) => {
+            const start = now + (isMidnight ? i * 0.055 : 0);
+            const partials = [[1.0, 0.085, 2.2], [2.0, 0.036, 1.4], [2.76, 0.022, 1.0], [4.07, 0.012, 0.65]];
+            partials.forEach(([ratio, vol, dur]) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(baseFreq * ratio, start);
+              g.gain.setValueAtTime(0.0001, start);
+              g.gain.linearRampToValueAtTime(isMidnight ? vol * 0.78 : vol, start + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0005, start + dur);
+              osc.connect(g);
+              connectPanned(ctx, g, 0.5 + (i - 2) * 0.1);
+              osc.start(start);
+              osc.stop(start + dur + 0.05);
+            });
+          });
+        } catch (_) {}
+      }
+    };
+  })();
+
+  sfxToggles.forEach((btn) => btn.addEventListener('click', () => FireworksSFX.toggle()));
+  FireworksSFX.updateUI();
+
+  const playCountdownBell = (isMidnight = false) => FireworksSFX.playBell(isMidnight);
+
+  // --- 2. Dual MP3 Audio Engine: Khúc Đêm Giao Thừa 2027 ⇄ A Thousand Years ---
+  const newYearSong = document.getElementById('newYearSong');
   const song = document.getElementById('momentSong');
   const musicToggles = [...document.querySelectorAll('[data-ny-music-toggle]')];
   const musicLabels = [...document.querySelectorAll('[data-ny-music-label]')];
@@ -174,48 +463,38 @@
   const MUSIC_POS_KEY = 'nhi-a-thousand-years-position';
   const savedSongPos = safeStorageGet(sessionStorage, MUSIC_POS_KEY, null);
   let lastSavedPos = 0;
+  let userPausedMusic = false;
+  let manualTrackOverrideInScene = false;
+  let getCurrentFilmTime = () => 0;
 
-  if (song) song.volume = 0.4;
+  const NY_TARGET_VOL = 0.58;
+  const TY_TARGET_VOL = 0.4;
+  if (newYearSong) newYearSong.volume = NY_TARGET_VOL;
+  if (song) song.volume = TY_TARGET_VOL;
 
-  // Authentic Vietnamese Spring Pentatonic (D Major Ngũ Cung Xuân: D, E, F#, A, B)
-  const N = {
-    D3: 146.83, E3: 164.81, Fs3: 185.0, G3: 196.0, A3: 220.0, B3: 246.94,
-    D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440.0, B4: 493.88,
-    D5: 587.33, E5: 659.25, Fs5: 739.99, A5: 880.0, B5: 987.77,
-    D6: 1174.66
+  const fadeAudio = (el, targetVol, durationMs = 280, onDone = null) => {
+    if (!el) {
+      if (onDone) onDone();
+      return;
+    }
+    const startVol = el.volume;
+    const startTs = performance.now();
+    const step = (ts) => {
+      const p = Math.min(1, (ts - startTs) / durationMs);
+      el.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * p));
+      if (p < 1) requestAnimationFrame(step);
+      else if (onDone) onDone();
+    };
+    requestAnimationFrame(step);
   };
-  const BEAT = 60 / 98; // Warm joyful Vietnamese spring tempo (~98 BPM)
-  // [melodyFreq, beats, bassFreq, slideFromFreq, bellAccentFreq]
-  const vnSpringMelody = [
-    // Phrase 1 — Rộn ràng đón xuân
-    [N.A4, 0.5, N.D3, null, null], [N.B4, 0.5, null, null, null], [N.D5, 1, null, N.B4, N.D6],
-    [N.E5, 0.5, N.A3, null, null], [N.Fs5, 0.5, null, N.E5, null], [N.E5, 0.5, null, null, null], [N.D5, 0.5, null, null, null],
-    [N.B4, 1, N.G3, N.A4, null], [N.A4, 0.5, null, null, null], [N.B4, 0.5, null, null, null], [N.D5, 1.5, N.D3, null, N.A5], [0, 0.5, null, null, null],
-
-    // Phrase 2 — Hoa mai hoa đào khoe sắc
-    [N.Fs5, 0.5, N.D3, N.E5, N.D6], [N.A5, 0.5, null, null, null], [N.Fs5, 1, null, null, null],
-    [N.E5, 0.5, N.A3, null, null], [N.Fs5, 0.5, null, null, null], [N.E5, 1, null, N.D5, null],
-    [N.D5, 0.5, N.B3, null, null], [N.B4, 0.5, null, null, null], [N.A4, 0.5, null, null, null], [N.Fs4, 0.5, null, null, null],
-    [N.A4, 1.5, N.A3, N.Fs4, N.E5], [0, 0.5, null, null, null],
-
-    // Phrase 3 — Nâng niu dịu dàng ngày đầu năm
-    [N.D5, 1, N.D3, N.B4, N.D6], [N.E5, 0.5, null, null, null], [N.Fs5, 0.5, null, null, null],
-    [N.A5, 1, N.Fs3, N.Fs5, N.A5], [N.B5, 0.5, null, N.A5, null], [N.A5, 0.5, null, null, null],
-    [N.Fs5, 1, N.G3, null, null], [N.E5, 0.5, null, null, null], [N.D5, 0.5, null, null, null],
-    [N.E5, 1.5, N.A3, N.D5, N.A5], [0, 0.5, null, null, null],
-
-    // Phrase 4 — Chúc bình an bốn mùa
-    [N.A5, 0.5, N.D3, null, N.D6], [N.Fs5, 0.5, null, null, null], [N.E5, 0.5, null, null, null], [N.D5, 0.5, null, null, null],
-    [N.B4, 1, N.G3, N.A4, null], [N.D5, 1, N.A3, null, null],
-    [N.Fs5, 0.5, N.D3, N.E5, null], [N.E5, 0.5, null, null, null], [N.D5, 2, N.D3, null, N.D6], [0, 1, null, null, null]
-  ];
 
   const AudioController = {
-    mode: 'vn-spring', // 'vn-spring' | 'thousand-years'
+    mode: 'new-year', // 'new-year' (dem-giao-thua-2027.mp3) | 'thousand-years' (a-thousand-years.mp3)
     isPlaying: false,
-    schedulerId: null,
-    noteIdx: 0,
-    nextNoteTime: 0,
+
+    getActiveEl() {
+      return this.mode === 'new-year' ? newYearSong : song;
+    },
 
     rememberSongTime() {
       if (!song || !Number.isFinite(song.currentTime)) return;
@@ -226,82 +505,98 @@
       document.body.classList.toggle('music-playing', this.isPlaying);
       musicToggles.forEach((btn) => btn.setAttribute('aria-pressed', String(this.isPlaying)));
       musicLabels.forEach((el) => { el.textContent = this.isPlaying ? 'Tắt nhạc' : 'Bật nhạc'; });
+      const isNY = this.mode === 'new-year';
       document.querySelectorAll('[data-ny-audio-cta-label]').forEach((el) => {
-        el.textContent = this.isPlaying ? 'Đang phát' : 'Bật nhạc Xuân';
+        el.textContent = this.isPlaying ? (isNY ? 'Đang phát' : '1000 Yrs') : 'Nhạc Giao Thừa';
       });
-      const isSpring = this.mode === 'vn-spring';
-      trackNames.forEach((el) => { el.textContent = isSpring ? 'Giai Điệu Xuân Việt' : 'A Thousand Years'; });
+      trackNames.forEach((el) => { el.textContent = isNY ? 'Khúc Đêm Giao Thừa 2027' : 'A Thousand Years'; });
       trackSubtitles.forEach((el) => {
-        el.textContent = isSpring
-          ? 'Nhạc Xuân Việt · Đàn Tranh & Hộp nhạc Tết'
+        el.textContent = isNY
+          ? 'Hòa tấu Xuân · Piano, Đàn Tranh, Sáo Trúc & Pháo Hoa'
           : 'Piano & Cello · Dành riêng cho em';
       });
       trackSwitches.forEach((btn) => {
         if (btn.id === 'nyTrackSwitchBtn') {
-          btn.title = isSpring ? 'Đổi sang A Thousand Years' : 'Đổi sang Giai Điệu Xuân Việt';
-        } else {
-          btn.textContent = isSpring ? 'Đổi sang A Thousand Years' : 'Đổi sang Nhạc Xuân Việt';
+          btn.title = isNY ? 'Đổi sang A Thousand Years' : 'Đổi sang Khúc Đêm Giao Thừa 2027';
+        } else if (!btn.querySelector('[data-ny-track-switch-short]')) {
+          btn.textContent = isNY ? 'Đổi sang A Thousand Years' : 'Đổi sang Nhạc Giao Thừa';
         }
       });
-      trackSwitchShorts.forEach((el) => { el.textContent = isSpring ? 'Nhạc Xuân' : '1000 Yrs'; });
+      trackSwitchShorts.forEach((el) => { el.textContent = isNY ? 'Nhạc Giao Thừa' : '1000 Yrs'; });
       if (this.isPlaying) musicHints.forEach((h) => { h.hidden = true; });
     },
 
-    startVnSpring() {
-      const ctx = getAudioCtx();
-      if (!ctx) return false;
-      this.stopSynth();
-      this.nextNoteTime = ctx.currentTime + 0.06;
-      this.isPlaying = true;
-      this.schedulerId = window.setInterval(() => {
-        if (document.hidden || !this.isPlaying || this.mode !== 'vn-spring' || !sharedCtx) return;
-        const horizon = sharedCtx.currentTime + 0.28;
-        while (this.nextNoteTime < horizon) {
-          const [freq, beats, bass, slideFrom, bell] = vnSpringMelody[this.noteIdx];
-          if (freq > 0) playDanTranhNote(freq, this.nextNoteTime, Math.max(0.45, beats * BEAT * 1.45), 0.088, slideFrom);
-          if (bass && bass > 0) playDanTranhNote(bass, this.nextNoteTime, Math.max(0.85, beats * BEAT * 2.1), 0.048, null);
-          if (bell && bell > 0) playSpringBell(bell, this.nextNoteTime, 1.15, 0.036);
-          this.nextNoteTime += beats * BEAT;
-          this.noteIdx = (this.noteIdx + 1) % vnSpringMelody.length;
-        }
-      }, 110);
-      this.updateUI();
-      announce('Đang phát Giai Điệu Xuân Việt – Đàn Tranh và hộp nhạc Tết.');
-      return true;
-    },
-
-    stopSynth() {
-      if (this.schedulerId !== null) {
-        clearInterval(this.schedulerId);
-        this.schedulerId = null;
+    syncToFilmTime(filmSec = 0) {
+      if (!newYearSong || this.mode !== 'new-year') return;
+      if (!Number.isFinite(filmSec) || newYearSong.readyState < 1 || !Number.isFinite(newYearSong.duration)) return;
+      const target = Math.max(0, Math.min(newYearSong.duration - 0.1, filmSec % newYearSong.duration));
+      if (Math.abs(newYearSong.currentTime - target) > 1.2) {
+        try { newYearSong.currentTime = target; } catch (_) {}
       }
     },
 
-    async startThousandYears() {
-      if (!song) return false;
-      try {
-        await song.play();
-        this.isPlaying = !song.paused;
+    async playTrack(mode, syncFilmSec = null) {
+      const targetEl = mode === 'new-year' ? newYearSong : song;
+      const otherEl = mode === 'new-year' ? song : newYearSong;
+      const targetVol = mode === 'new-year' ? NY_TARGET_VOL : TY_TARGET_VOL;
+      this.mode = mode;
+
+      if (otherEl && !otherEl.paused) {
+        if (otherEl === song) this.rememberSongTime();
+        fadeAudio(otherEl, 0, 220, () => {
+          if (this.mode !== (otherEl === newYearSong ? 'new-year' : 'thousand-years')) otherEl.pause();
+        });
+      }
+
+      if (!targetEl) {
+        this.isPlaying = false;
         this.updateUI();
-        if (this.isPlaying) announce('Đang phát A Thousand Years – Piano & Cello.');
+        return false;
+      }
+
+      if (mode === 'new-year' && syncFilmSec !== null) {
+        this.syncToFilmTime(syncFilmSec);
+      }
+
+      FireworksSFX.prime();
+      targetEl.volume = targetVol;
+      try {
+        await targetEl.play();
+        this.isPlaying = !targetEl.paused;
+        this.updateUI();
+        if (this.isPlaying) {
+          announce(mode === 'new-year'
+            ? 'Đang phát Khúc Đêm Giao Thừa 2027.'
+            : 'Đang phát A Thousand Years – Piano & Cello.');
+        }
         return this.isPlaying;
       } catch (_) {
         this.isPlaying = false;
         this.updateUI();
         musicHints.forEach((h) => { h.hidden = false; });
-        announce('Chạm Bật nhạc để nghe A Thousand Years cùng Minh.');
         return false;
       }
     },
 
+    enterCelebrationScene(filmSec = 0) {
+      if (userPausedMusic) return;
+      if (this.mode !== 'new-year' && !manualTrackOverrideInScene) {
+        void this.playTrack('new-year', filmSec);
+        return;
+      }
+      if (!this.isPlaying) {
+        void this.playTrack(this.mode, this.mode === 'new-year' ? filmSec : null);
+      } else if (this.mode === 'new-year') {
+        this.syncToFilmTime(filmSec);
+      }
+    },
+
     ensurePlayingForFilm() {
-      if (this.isPlaying) return;
-      if (this.mode === 'vn-spring') this.startVnSpring();
-      else void this.startThousandYears();
+      this.enterCelebrationScene(getCurrentFilmTime());
     },
 
     stopAll() {
-      this.stopSynth();
+      if (newYearSong && !newYearSong.paused) newYearSong.pause();
       if (song && !song.paused) {
         this.rememberSongTime();
         song.pause();
@@ -312,30 +607,49 @@
 
     async togglePlayback() {
       if (this.isPlaying) {
+        userPausedMusic = true;
         this.stopAll();
         announce('Đã tắt nhạc.');
         return;
       }
-      if (this.mode === 'vn-spring') this.startVnSpring();
-      else await this.startThousandYears();
+      userPausedMusic = false;
+      await this.playTrack(this.mode, this.mode === 'new-year' ? getCurrentFilmTime() : null);
     },
 
     async switchTrack() {
       const wasPlaying = this.isPlaying;
-      this.stopAll();
-      this.mode = this.mode === 'vn-spring' ? 'thousand-years' : 'vn-spring';
-      this.updateUI();
+      const nextMode = this.mode === 'new-year' ? 'thousand-years' : 'new-year';
+      manualTrackOverrideInScene = nextMode === 'thousand-years';
       if (wasPlaying) {
-        if (this.mode === 'vn-spring') this.startVnSpring();
-        else await this.startThousandYears();
+        await this.playTrack(nextMode, nextMode === 'new-year' ? getCurrentFilmTime() : null);
       } else {
-        announce(this.mode === 'vn-spring' ? 'Đã chuyển sang Giai Điệu Xuân Việt.' : 'Đã chuyển sang A Thousand Years.');
+        this.mode = nextMode;
+        this.updateUI();
+        announce(nextMode === 'new-year' ? 'Đã chuyển sang Khúc Đêm Giao Thừa 2027.' : 'Đã chuyển sang A Thousand Years.');
       }
     }
   };
 
   musicToggles.forEach((btn) => btn.addEventListener('click', () => { void AudioController.togglePlayback(); }));
   trackSwitches.forEach((btn) => btn.addEventListener('click', () => { void AudioController.switchTrack(); }));
+
+  if (newYearSong) {
+    newYearSong.addEventListener('loadedmetadata', () => {
+      AudioController.syncToFilmTime(getCurrentFilmTime());
+    }, { once: true });
+    newYearSong.addEventListener('pause', () => {
+      if (AudioController.mode === 'new-year') {
+        AudioController.isPlaying = false;
+        AudioController.updateUI();
+      }
+    });
+    newYearSong.addEventListener('play', () => {
+      if (AudioController.mode === 'new-year') {
+        AudioController.isPlaying = true;
+        AudioController.updateUI();
+      }
+    });
+  }
 
   if (song) {
     song.addEventListener('loadedmetadata', () => {
@@ -363,20 +677,11 @@
     });
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) AudioController.stopSynth();
-    else if (AudioController.isPlaying && AudioController.mode === 'vn-spring') AudioController.startVnSpring();
-  });
-  // Softly auto-start Vietnamese Spring music on first user gesture (unless user explicitly paused)
-  let userPausedMusic = false;
-  musicToggles.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      userPausedMusic = AudioController.isPlaying;
-    }, { capture: true });
-  });
+  // Unlock AudioContext + New Year soundtrack on first user gesture (unless explicitly paused)
   const startAudioOnFirstGesture = (event) => {
+    FireworksSFX.prime();
     if (userPausedMusic || AudioController.isPlaying) return;
-    if (event.target?.closest?.('[data-ny-music-toggle], [data-ny-track-switch]')) return;
+    if (event.target?.closest?.('[data-ny-music-toggle], [data-ny-track-switch], [data-ny-sfx-toggle]')) return;
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
     AudioController.ensurePlayingForFilm();
   };
@@ -699,6 +1004,7 @@
     };
 
     const spawnMiniCluster = (cx, cy, color) => {
+      if (inView) FireworksSFX.playMiniBurst(cx / Math.max(1, w));
       for (let i = 0; i < 24; i++) {
         const a = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.18;
         const s = 0.9 + Math.random() * 2.2;
@@ -710,6 +1016,7 @@
     const explode = (x, y, style) => {
       totalBursts += 1;
       if (fwCountEl) fwCountEl.textContent = String(totalBursts);
+      if (inView) FireworksSFX.playBurst(x / Math.max(1, w), style, currentTime >= 45.5 && currentTime < 50.5);
 
       const palette = fwPalettes[Math.floor(Math.random() * fwPalettes.length)];
       flashes.push({ x, y, radius: style === 'cluster' ? 115 : 82, color: palette[0], life: 0, maxLife: 14 });
@@ -793,6 +1100,7 @@
       const tx = Math.max(36, Math.min(w - 36, targetX));
       const ty = Math.max(38, Math.min(waterLineY() - 44, targetY));
       const frames = 24 + Math.floor(Math.random() * 12);
+      if (inView) FireworksSFX.playLaunch(tx / Math.max(1, w));
       rockets.push({
         x: startX, y: startY, prevX: startX, prevY: startY,
         vx: (tx - startX) / frames,
@@ -803,7 +1111,7 @@
     };
 
     const launchFinale = () => {
-      playFireworkSparkle();
+      if (inView) FireworksSFX.playBurst(0.5, 'cluster', true);
       rotateBlessing();
       [
         [0.16, 0.34, 'willow'],
@@ -827,6 +1135,7 @@
           spawnLantern(0.48, '', null, false, 'far');
           spawnLantern(0.68, '', null, false, 'mid');
           spawnLantern(0.86, '', null, false, 'far');
+          if (inView) FireworksSFX.playLanternLift(0.5);
           playLanternChime(0);
           break;
         case 'lantern-custom-hero': {
@@ -973,9 +1282,11 @@
       const target = Math.max(0, Math.min(FILM_DURATION, sec));
       currentTime = target;
       hasStarted = true;
+      if (target === 0) manualTrackOverrideInScene = false;
       if (posterEl) posterEl.hidden = true;
       firedCues = new Set(filmCues.filter(([ct]) => ct < target - 0.1).map(([ct]) => ct));
       syncTimelineUI(currentTime);
+      AudioController.syncToFilmTime(currentTime);
 
       if (target >= 9 && target < 25) {
         spawnLantern(0.24, customWishes[0] || filmWishTags[0], 1.12, Boolean(customWishes[0]), 'near');
@@ -1001,14 +1312,15 @@
       isPlaying = playing;
       theaterStage.classList.toggle('is-playing', isPlaying);
       if (playIcon) playIcon.textContent = isPlaying ? '⏸' : '▶';
-      if (playLabel) playLabel.textContent = isPlaying ? 'Tạm dừng' : 'Xem phim';
+      if (playLabel) playLabel.textContent = isPlaying ? 'Tạm dừng' : 'Phát';
       if (isPlaying) {
         hasStarted = true;
         if (posterEl) posterEl.hidden = true;
-        AudioController.ensurePlayingForFilm();
+        AudioController.enterCelebrationScene(currentTime);
       }
       syncAutoTimer();
     };
+    getCurrentFilmTime = () => currentTime;
 
     const syncAutoTimer = () => {
       if (autoTimer !== null) {
@@ -1394,10 +1706,13 @@
         entries.forEach((entry) => {
           inView = entry.isIntersecting;
           if (inView && !isPlaying && !hasStarted && !reducedMotion.matches) {
-            // Automatically start the 42s New Year film the moment it enters view
+            // Automatically start Đêm Giao Thừa 2027 & its orchestral soundtrack when entering view
             seekTo(0, true);
-          } else if (!inView && isPlaying) {
-            setPlaying(false);
+          } else if (inView) {
+            AudioController.enterCelebrationScene(currentTime);
+          } else if (!inView) {
+            manualTrackOverrideInScene = false;
+            if (isPlaying) setPlaying(false);
           }
           syncAutoTimer();
         });
@@ -1624,7 +1939,7 @@
         spawnFloatingLantern(wishText, true);
         Cinema.spawnCustomLantern(wishText);
         playLanternChime(3);
-        if (customWishFeedback) customWishFeedback.textContent = 'Đã thả lại điều ước của em lên trời và vào thước phim rồi nhé!';
+        if (customWishFeedback) customWishFeedback.textContent = 'Đã thả lại điều ước của em lên trời và vào Đêm Giao Thừa 2027 rồi nhé!';
       });
 
       const deleteBtn = document.createElement('button');
@@ -1664,7 +1979,7 @@
     Cinema.spawnCustomLantern(cleanText);
     playLanternChime(3);
     customWishInput.value = '';
-    if (customWishFeedback) customWishFeedback.textContent = 'Chiếc đèn của em đã bay lên bầu trời và vào thước phim 2027 rồi ✨';
+    if (customWishFeedback) customWishFeedback.textContent = 'Chiếc đèn của em đã bay lên bầu trời và vào Đêm Giao Thừa 2027 rồi ✨';
   });
   renderSavedWishes();
 
