@@ -226,6 +226,9 @@
       document.body.classList.toggle('music-playing', this.isPlaying);
       musicToggles.forEach((btn) => btn.setAttribute('aria-pressed', String(this.isPlaying)));
       musicLabels.forEach((el) => { el.textContent = this.isPlaying ? 'Tắt nhạc' : 'Bật nhạc'; });
+      document.querySelectorAll('[data-ny-audio-cta-label]').forEach((el) => {
+        el.textContent = this.isPlaying ? 'Đang phát' : 'Bật nhạc Xuân';
+      });
       const isSpring = this.mode === 'vn-spring';
       trackNames.forEach((el) => { el.textContent = isSpring ? 'Giai Điệu Xuân Việt' : 'A Thousand Years'; });
       trackSubtitles.forEach((el) => {
@@ -364,6 +367,21 @@
     if (document.hidden) AudioController.stopSynth();
     else if (AudioController.isPlaying && AudioController.mode === 'vn-spring') AudioController.startVnSpring();
   });
+  // Softly auto-start Vietnamese Spring music on first user gesture (unless user explicitly paused)
+  let userPausedMusic = false;
+  musicToggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      userPausedMusic = AudioController.isPlaying;
+    }, { capture: true });
+  });
+  const startAudioOnFirstGesture = (event) => {
+    if (userPausedMusic || AudioController.isPlaying) return;
+    if (event.target?.closest?.('[data-ny-music-toggle], [data-ny-track-switch]')) return;
+    if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+    AudioController.ensurePlayingForFilm();
+  };
+  document.addEventListener('pointerdown', startAudioOnFirstGesture, { capture: true, passive: true });
+  document.addEventListener('keydown', startAudioOnFirstGesture, { capture: true });
   addEventListener('pagehide', () => AudioController.rememberSongTime());
   AudioController.updateUI();
 
@@ -1207,9 +1225,15 @@
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           inView = entry.isIntersecting;
+          if (inView && !isPlaying && !hasStarted && !reducedMotion.matches) {
+            // Automatically start the 42s New Year film the moment it enters view
+            seekTo(0, true);
+          } else if (!inView && isPlaying) {
+            setPlaying(false);
+          }
           syncAutoTimer();
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.3 });
       obs.observe(theaterStage);
     }
     document.addEventListener('visibilitychange', syncAutoTimer);
@@ -1234,18 +1258,8 @@
     rotateBlessing();
   });
 
-  // --- 6. Lantern Garland & Fireflies Toggle ---
-  const lanternsBtn = document.getElementById('nyLanternsBtn');
-  const lanternsLabel = document.getElementById('nyLanternsLabel');
+  // --- 6. Automatic Lantern Garland & Fireflies ---
   document.body.classList.add('lanterns-on');
-
-  lanternsBtn?.addEventListener('click', () => {
-    const isNowOn = document.body.classList.toggle('lanterns-on');
-    document.body.classList.toggle('fireflies-off', !isNowOn);
-    lanternsBtn.setAttribute('aria-pressed', String(isNowOn));
-    if (lanternsLabel) lanternsLabel.textContent = isNowOn ? 'Đèn lồng' : 'Bật đèn';
-    announce(isNowOn ? 'Đã bật đèn lồng và đom đóm.' : 'Đã tắt đèn lồng và đom đóm.');
-  });
 
   // --- 7. Chapter 2: 2026 -> 2027 Choices + Letter P.S. Sync ---
   const CHOICES_KEY = 'yn-2027-choices';
