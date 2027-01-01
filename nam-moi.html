@@ -64,9 +64,9 @@
       <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="ny-dock-btn__label" data-ny-music-label>Bật nhạc</span>
     </button>
-    <button class="ny-dock-btn" id="nyTrackSwitchBtn" type="button" data-ny-track-switch title="Đổi giữa Hộp nhạc 2027 và A Thousand Years">
+    <button class="ny-dock-btn" id="nyTrackSwitchBtn" type="button" data-ny-track-switch title="Đổi giữa Nhạc Xuân Việt và A Thousand Years">
       <span class="ny-dock-btn__icon" aria-hidden="true">♫</span>
-      <span class="ny-dock-btn__label" data-ny-track-switch-short>Hộp nhạc</span>
+      <span class="ny-dock-btn__label" data-ny-track-switch-short>Nhạc Xuân</span>
     </button>
     <button class="ny-dock-btn" id="nyFireworksBtn" type="button" title="Bắn pháo hoa pastel đón năm mới">
       <span class="ny-dock-btn__icon" aria-hidden="true">🎆</span>
@@ -104,10 +104,10 @@
             <span class="cta-arrow" aria-hidden="true">↓</span>
           </a>
           <a class="ny-hero-subcta" href="#fireworksTheater">
-            <span aria-hidden="true">🎆</span> Xem màn pháo hoa 00:00
+            <span aria-hidden="true">🎬</span> Xem thước phim Giao Thừa 00:00
           </a>
         </div>
-        <p class="hero-personal-note">Bật một khúc hộp nhạc dịu êm, rồi đi chậm qua từng trang nhỏ này nhé.<br>Không cần vội vàng đâu.</p>
+        <p class="hero-personal-note">Bật giai điệu Xuân Việt dịu êm, rồi đi chậm qua từng trang nhỏ này nhé.<br>Không cần vội vàng đâu.</p>
 
         <nav class="moment-switch" aria-label="Chọn khoảnh khắc">
           <a href="sinh-nhat.html">
@@ -322,7 +322,7 @@
             <div class="custom-wish-panel">
               <form class="custom-wish-form" id="customWishForm" novalidate>
                 <label class="custom-wish-label" for="customWishInput">
-                  <span aria-hidden="true">✧</span> Gửi thêm một điều ước của riêng em lên bầu trời 2027 <em>(lưu cục bộ trên thiết bị của em, không bắt buộc đâu nhé)</em>
+                  <span aria-hidden="true">✧</span> Gửi thêm một điều ước của riêng em lên bầu trời 2027 <em>(lưu cục bộ trên máy em — sẽ cùng bay lên trong Cảnh 02 của thước phim phía dưới!)</em>
                 </label>
                 <div class="custom-wish-row">
                   <input id="customWishInput" type="text" maxlength="120" autocomplete="off"
@@ -451,7 +451,7 @@
                 Anh vẫn giữ nguyên lời hứa từ những ngày đầu: không hối thúc em, không đặt thêm bất kỳ kỳ vọng nào làm em mỏi mệt. Mời em bước tiếp sang màn pháo hoa đêm giao thừa và lá thư đầu năm viết riêng cho em nhé.
               </p>
               <a href="#fireworksTheater" class="btn-jump-cake ny-jump-letter">
-                <span>Đến màn pháo hoa &amp; lá thư 2027 🎆</span>
+                <span>Xem thước phim Giao Thừa &amp; lá thư 2027 🎬</span>
               </a>
             </div>
           </article>
@@ -459,49 +459,111 @@
       </div>
     </section>
 
-    <!-- REDESIGNED MIDNIGHT FIREWORKS THEATER -->
+    <!-- CINEMATIC NEW YEAR SHORT FILM: SKY LANTERNS & FIREWORKS -->
     <section class="ny-celebration section" id="newYearZone" aria-labelledby="nyCelebrationHeading">
       <div class="container">
-        <div class="ny-fireworks-theater" id="fireworksTheater" data-reveal>
+        <div class="ny-fireworks-theater ny-cinema" id="fireworksTheater" data-reveal>
           <div class="fw-header text-center">
-            <div class="bday-confetti-badge ny-date-badge">✨ 00:00 · 01 · 01 · 2027 · ĐINH MÙI ✨</div>
+            <div class="bday-confetti-badge ny-date-badge">🎬 THƯỚC PHIM GIAO THỪA · 01 · 01 · 2027 🎬</div>
             <h2 id="nyCelebrationHeading" class="bday-main-title fw-title">
-              Pháo Hoa Giao Thừa,<br><span class="highlight-name">Chào Năm Mới Yến Nhi!</span>
+              Thước Phim Giao Thừa,<br><span class="highlight-name">Đèn Trời &amp; Pháo Hoa</span>
             </h2>
             <p class="fw-lead">
-              Một bầu trời đêm bên mặt hồ lặng sóng dành riêng cho em — chạm bất kỳ đâu lên trời để tự tay bắn pháo hoa, hoặc bấm nút để ngắm màn trình diễn đón năm mới.
+              Một thước phim nhỏ dài 42 giây kèm giai điệu Xuân Việt — từ hiên trà cuối năm, thả đèn trời ước nguyện, đếm ngược 00:00, màn pháo hoa bên mặt hồ cho tới bình minh đầu năm mới.
             </p>
           </div>
 
-          <div class="fw-stage" id="fireworksStage" role="region" aria-label="Sân khấu pháo hoa đêm giao thừa tương tác">
+          <div class="fw-stage cinema-screen" id="fireworksStage" data-scene="1" role="region" aria-label="Thước phim giao thừa 2027: thả đèn trời và bắn pháo hoa">
+            <!-- 5 Crossfading Illustrated Scene Backdrops -->
+            <div class="cinema-backdrops" aria-hidden="true">
+              <div class="cinema-bg cinema-bg--1" style="background-image: url('assets/images/story/chibi-year-end.jpg')"></div>
+              <div class="cinema-bg cinema-bg--2" style="background-image: url('assets/images/story/chibi-lanterns.jpg')"></div>
+              <div class="cinema-bg cinema-bg--3" style="background-image: url('assets/images/story/chibi-lanterns.jpg')"></div>
+              <div class="cinema-bg cinema-bg--4" style="background-image: url('assets/images/story/chibi-ny-fireworks.jpg')"></div>
+              <div class="cinema-bg cinema-bg--5" style="background-image: url('assets/images/story/chibi-new-year-dawn.jpg')"></div>
+              <div class="cinema-vignette"></div>
+            </div>
+
             <div class="fw-stage__stars" aria-hidden="true"></div>
             <canvas id="theaterFireworksCanvas" class="fw-stage__canvas"></canvas>
 
-            <!-- Đường chân trời núi & mái nhà ánh đèn -->
-            <svg class="fw-horizon" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0,122 Q110,72 240,108 T520,92 T800,112 T1060,80 L1200,104 L1200,180 L0,180 Z" fill="#13162f" opacity="0.88"/>
-              <path d="M0,138 Q180,102 360,128 T720,118 T1040,126 L1200,116 L1200,180 L0,180 Z" fill="#0d1024"/>
-              <rect x="0" y="138" width="1200" height="42" fill="rgba(7, 10, 26, 0.55)"/>
-              <line x1="0" y1="138" x2="1200" y2="138" stroke="rgba(246, 200, 103, 0.2)" stroke-width="1"/>
-              <!-- Đốm đèn phố xa -->
-              <g fill="#ffd88b" opacity="0.72">
-                <circle cx="150" cy="133" r="1.8"/><circle cx="164" cy="131" r="1.4"/><circle cx="192" cy="134" r="1.6"/>
-                <circle cx="315" cy="133" r="1.5"/><circle cx="332" cy="132" r="1.9"/><circle cx="468" cy="134" r="1.5"/>
-                <circle cx="628" cy="133" r="1.8"/><circle cx="645" cy="131" r="1.4"/><circle cx="792" cy="134" r="1.7"/>
-                <circle cx="940" cy="133" r="1.8"/><circle cx="962" cy="132" r="1.5"/><circle cx="1065" cy="134" r="1.6"/>
-              </g>
-            </svg>
-
-            <div class="fw-hud fw-hud--top">
-              <span class="fw-pill">✦ 00:00 · 01.01.2027</span>
-              <span class="fw-pill fw-pill--hint">Chạm bầu trời để bắn ✨</span>
+            <!-- Top Cinema Letterbox HUD -->
+            <div class="fw-hud fw-hud--top cinema-topbar">
+              <span class="fw-pill cinema-scene-pill" id="cinemaSceneBadge">✦ CẢNH 01 / 05 · ĐÊM CUỐI NĂM</span>
+              <div class="cinema-top-right">
+                <span class="fw-pill cinema-clock" id="cinemaClock">00:00 / 00:42</span>
+                <span class="fw-pill fw-pill--hint">Chạm trời để bắn pháo / thả đèn</span>
+              </div>
             </div>
-            <div class="fw-hud fw-hud--bottom">
-              <span class="fw-pill fw-pill--counter">Đã thắp <strong id="fwCount">0</strong> chùm pháo hoa</span>
+
+            <!-- Countdown Overlay (Scene 3: 18s - 22s) -->
+            <div class="cinema-countdown" id="cinemaCountdown" aria-hidden="true" hidden>
+              <span class="cinema-countdown__num" id="cinemaCountdownNum">3</span>
+              <span class="cinema-countdown__label" id="cinemaCountdownLabel">Đếm ngược sang năm Đinh Mùi 2027</span>
+            </div>
+
+            <!-- Bottom Subtitle Bar -->
+            <div class="cinema-subbar">
+              <p class="cinema-subtitle" id="cinemaSubtitle" role="status" aria-live="polite">
+                Đêm cuối năm 2026 dịu êm — ngồi lại một chút cùng bé dê bông nhỏ nhé.
+              </p>
+            </div>
+
+            <!-- Start Poster Overlay -->
+            <div class="cinema-poster" id="cinemaPoster">
+              <span class="cinema-poster__kicker">✦ PHIM NGẮN ĐINH MÙI 2027 · DÀNH RIÊNG CHO YẾN NHI</span>
+              <h3 class="cinema-poster__title">Đèn Trời &amp; Pháo Hoa<br>Đêm Giao Thừa</h3>
+              <button class="cinema-poster__btn" id="cinemaPosterPlay" type="button">
+                <span class="cinema-poster__play-icon" aria-hidden="true">▶</span>
+                <span>Xem thước phim Giao Thừa 2027</span>
+              </button>
+              <span class="cinema-poster__meta">42 giây · 5 cảnh · Giai điệu Xuân Việt</span>
+            </div>
+
+            <!-- Closing End-Card Overlay -->
+            <div class="cinema-endcard" id="cinemaEndCard" hidden>
+              <span class="cinema-endcard__spark" aria-hidden="true">✦</span>
+              <p class="cinema-endcard__eyebrow">CHÀO NĂM ĐINH MÙI 2027</p>
+              <h3>Bình an nhé,<br>Yến Nhi.</h3>
+              <p class="cinema-endcard__sub">Mong cả bốn mùa phía trước của em đều hiền hòa và nhẹ lòng.</p>
+              <div class="cinema-endcard__actions">
+                <button class="cinema-endcard__btn" id="cinemaEndReplay" type="button">↺ Xem lại thước phim</button>
+                <a class="cinema-endcard__btn cinema-endcard__btn--primary" href="#thu-2027">💌 Mở lá thư đầu năm ↓</a>
+              </div>
             </div>
           </div>
 
+          <!-- Cinema Transport & Scene Chapters -->
+          <div class="cinema-transport">
+            <div class="cinema-transport__row">
+              <button class="cinema-ctrl-btn cinema-ctrl-btn--play" id="cinemaPlayBtn" type="button">
+                <span aria-hidden="true" id="cinemaPlayIcon">▶</span>
+                <span id="cinemaPlayLabel">Xem phim</span>
+              </button>
+              <button class="cinema-ctrl-btn" id="cinemaReplayBtn" type="button" title="Xem lại từ đầu">
+                <span aria-hidden="true">↺</span> Xem lại
+              </button>
+              <input class="cinema-scrubber" id="cinemaScrub" type="range" min="0" max="42" step="0.1" value="0" aria-label="Thanh tua thước phim giao thừa">
+              <span class="cinema-counter-mini">
+                <strong id="fwCount">0</strong> pháo · <strong id="cinemaLanternCount">0</strong> đèn
+              </span>
+            </div>
+
+            <div class="cinema-chapters" role="group" aria-label="Chuyển cảnh thước phim">
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="0" data-cinema-scene="1" aria-pressed="true">1. Cuối năm</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="8" data-cinema-scene="2" aria-pressed="false">2. Đèn trời</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="18" data-cinema-scene="3" aria-pressed="false">3. 00:00</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="22" data-cinema-scene="4" aria-pressed="false">4. Pháo hoa</button>
+              <button class="cinema-chap-btn" type="button" data-cinema-seek="34" data-cinema-scene="5" aria-pressed="false">5. Bình minh</button>
+            </div>
+          </div>
+
+          <!-- Live Interactive Actions During Film -->
           <div class="fw-controls">
+            <button class="fw-primary-btn fw-lantern-btn" id="cinemaAddLanternBtn" type="button">
+              <span aria-hidden="true">🏮</span>
+              <span>Thả đèn vào phim</span>
+            </button>
             <button class="fw-primary-btn" id="launchFireworksBtn" type="button">
               <span aria-hidden="true">🎆</span>
               <span>Bắn màn pháo hoa 00:00</span>
@@ -602,8 +664,8 @@
               <div id="letter-content" class="letter-sheet" hidden>
                 <div class="letter-listen ny-letter-listen">
                   <div>
-                    <span class="ny-track-name" data-ny-track-name>Hộp nhạc Năm Mới</span>
-                    <small class="music-track-subtitle" data-ny-track-subtitle>Music Box · Tổng hợp dịu êm dành cho 2027</small>
+                    <span class="ny-track-name" data-ny-track-name>Giai Điệu Xuân Việt</span>
+                    <small class="music-track-subtitle" data-ny-track-subtitle>Nhạc Xuân Việt · Đàn Tranh &amp; Hộp nhạc Tết</small>
                     <small class="music-touch-hint" data-ny-music-hint hidden>Chạm “Bật nhạc” để nghe cùng Minh nhé.</small>
                   </div>
                   <div class="ny-listen-actions">
